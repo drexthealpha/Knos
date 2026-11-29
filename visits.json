@@ -439,33 +439,33 @@
    "by_region": {},
    "came_back": 0,
    "events": {
-    "leave": 51,
-    "view": 71
+    "leave": 73,
+    "view": 104
    },
    "first_press": 0,
    "first_result": 0,
    "groups": {
     "holdout": {
      "first_result": 0,
-     "visits": 32
+     "visits": 48
     },
     "variant": {
      "first_result": 0,
-     "visits": 30
+     "visits": 41
     }
    },
    "leave_from": {
-    "/": 25,
-    "/agents/": 20,
-    "/claim/hyperloglog/": 12,
-    "/claims/": 20,
-    "/prove/": 20
+    "/": 35,
+    "/agents/": 30,
+    "/claim/hyperloglog/": 18,
+    "/claims/": 30,
+    "/prove/": 30
    },
    "minutes_to_result": [],
-   "new_visits": 59,
+   "new_visits": 86,
    "not_what": {},
    "proof_finished": 0,
-   "visits": 62
+   "visits": 89
   }
  }
 }
