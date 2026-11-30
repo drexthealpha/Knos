@@ -1,8 +1,8 @@
 {
  "schema": "knos.agent-pr-index/1",
  "name": "Agent PR Index",
- "latest_week": "2026-09-28",
- "read": "2026-10-07",
+ "latest_week": "2026-11-23",
+ "read": "2026-11-30",
  "basis": {
   "counts": "every_merged_claiming_pr",
   "says": "Basis: every merged pull request that claimed passing tests, so a busy repository counts many times. docs/reference/BENCH.md counts the first such pull request per repository instead; the two shares differ.",
@@ -50,7 +50,7 @@
  "claim_search": "(\"tests pass\" OR \"all tests pass\" OR \"tests passing\" OR \"CI passes\" OR \"CI is green\" OR \"CI passing\") in:body",
  "source": {
   "file": "docs/agent_weekly.json",
-  "sha256_of_canonical_json": "8c73e547396df9ab607ffc53fda4d1df2cc9d7c0ddab0b99f0dd6a91a03a0f7d",
+  "sha256_of_canonical_json": "dc0ad3fac58beb221f3138379574a87bb2ed4dae6ce192326ff911e0622fafb2",
   "reproduce": "python scripts/agent_pr_index.py board --check"
  },
  "links": {
@@ -60,6 +60,98 @@
   "dispute": "https://github.com/drexthealpha/Knos/issues/new?template=dispute-index-row.yml"
  },
  "weeks": [
+  {
+   "week": "2026-11-23",
+   "read": "2026-11-30",
+   "min_claims_to_rank": 30,
+   "rows": [
+    {
+     "agent": "claude-bot",
+     "weeks": 10,
+     "claimed_passing": 235,
+     "merged": 202,
+     "failed_at_merge": 13,
+     "share": 0.0644,
+     "ci95": [
+      0.038,
+      0.107
+     ],
+     "rank": 1,
+     "status": "ranked",
+     "overlaps_above": false,
+     "disputed": [],
+     "dispute": "https://github.com/drexthealpha/Knos/issues/new?template=dispute-index-row.yml&title=Dispute+a+row%3A+claude-bot%2C+week+of+2026-11-23&agent=claude-bot&week=2026-11-23"
+    },
+    {
+     "agent": "codex",
+     "weeks": 14,
+     "claimed_passing": 52,
+     "merged": 44,
+     "failed_at_merge": 3,
+     "share": 0.0682,
+     "ci95": [
+      0.0235,
+      0.1823
+     ],
+     "rank": 2,
+     "status": "ranked",
+     "overlaps_above": true,
+     "disputed": [],
+     "dispute": "https://github.com/drexthealpha/Knos/issues/new?template=dispute-index-row.yml&title=Dispute+a+row%3A+codex%2C+week+of+2026-11-23&agent=codex&week=2026-11-23"
+    },
+    {
+     "agent": "claude-code",
+     "weeks": 10,
+     "claimed_passing": 44,
+     "merged": 33,
+     "failed_at_merge": 3,
+     "share": 0.0909,
+     "ci95": [
+      0.0314,
+      0.2357
+     ],
+     "rank": 3,
+     "status": "ranked",
+     "overlaps_above": true,
+     "disputed": [],
+     "dispute": "https://github.com/drexthealpha/Knos/issues/new?template=dispute-index-row.yml&title=Dispute+a+row%3A+claude-code%2C+week+of+2026-11-23&agent=claude-code&week=2026-11-23"
+    },
+    {
+     "agent": "copilot",
+     "weeks": 11,
+     "claimed_passing": 133,
+     "merged": 80,
+     "failed_at_merge": 22,
+     "share": 0.275,
+     "ci95": [
+      0.1892,
+      0.3814
+     ],
+     "rank": 4,
+     "status": "ranked",
+     "overlaps_above": true,
+     "disputed": [],
+     "dispute": "https://github.com/drexthealpha/Knos/issues/new?template=dispute-index-row.yml&title=Dispute+a+row%3A+copilot%2C+week+of+2026-11-23&agent=copilot&week=2026-11-23"
+    },
+    {
+     "agent": "devin",
+     "weeks": 10,
+     "claimed_passing": 163,
+     "merged": 121,
+     "failed_at_merge": 57,
+     "share": 0.4711,
+     "ci95": [
+      0.3844,
+      0.5595
+     ],
+     "rank": 5,
+     "status": "ranked",
+     "overlaps_above": false,
+     "disputed": [],
+     "dispute": "https://github.com/drexthealpha/Knos/issues/new?template=dispute-index-row.yml&title=Dispute+a+row%3A+devin%2C+week+of+2026-11-23&agent=devin&week=2026-11-23"
+    }
+   ]
+  },
   {
    "week": "2026-09-28",
    "read": "2026-10-07",
