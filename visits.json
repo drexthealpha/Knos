@@ -466,6 +466,41 @@
    "not_what": {},
    "proof_finished": 0,
    "visits": 89
+  },
+  "2026-11-30": {
+   "backed": 0,
+   "by_device": {},
+   "by_language": {},
+   "by_region": {},
+   "came_back": 0,
+   "events": {
+    "leave": 24,
+    "view": 34
+   },
+   "first_press": 0,
+   "first_result": 0,
+   "groups": {
+    "holdout": {
+     "first_result": 0,
+     "visits": 13
+    },
+    "variant": {
+     "first_result": 0,
+     "visits": 15
+    }
+   },
+   "leave_from": {
+    "/": 12,
+    "/agents/": 10,
+    "/claim/hyperloglog/": 6,
+    "/claims/": 10,
+    "/prove/": 10
+   },
+   "minutes_to_result": [],
+   "new_visits": 28,
+   "not_what": {},
+   "proof_finished": 0,
+   "visits": 28
   }
  }
 }
