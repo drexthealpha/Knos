@@ -579,31 +579,66 @@
    "by_region": {},
    "came_back": 0,
    "events": {
-    "leave": 4,
-    "view": 1
+    "leave": 29,
+    "view": 45
    },
    "first_press": 0,
    "first_result": 0,
    "groups": {
     "holdout": {
      "first_result": 0,
-     "visits": 2
+     "visits": 15
     },
     "variant": {
      "first_result": 0,
-     "visits": 2
+     "visits": 28
     }
    },
    "leave_from": {
-    "/": 4,
+    "/": 16,
+    "/agents/": 10,
+    "/claim/hyperloglog/": 6,
+    "/claims/": 10,
+    "/prove/": 10
+   },
+   "minutes_to_result": [],
+   "new_visits": 39,
+   "not_what": {},
+   "proof_finished": 0,
+   "visits": 43
+  },
+  "2026-12-04": {
+   "backed": 0,
+   "by_device": {},
+   "by_language": {},
+   "by_region": {},
+   "came_back": 0,
+   "events": {
+    "leave": 3,
+    "view": 3
+   },
+   "first_press": 0,
+   "first_result": 0,
+   "groups": {
+    "holdout": {
+     "first_result": 0,
+     "visits": 5
+    },
+    "variant": {
+     "first_result": 0,
+     "visits": 0
+    }
+   },
+   "leave_from": {
+    "/": 3,
     "/pricing/": 2,
     "/status/": 2
    },
    "minutes_to_result": [],
-   "new_visits": 1,
+   "new_visits": 3,
    "not_what": {},
    "proof_finished": 0,
-   "visits": 4
+   "visits": 5
   }
  }
 }
