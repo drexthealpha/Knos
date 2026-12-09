@@ -756,33 +756,64 @@
    "by_region": {},
    "came_back": 0,
    "events": {
-    "leave": 50,
-    "view": 67
+    "leave": 73,
+    "view": 100
    },
    "first_press": 0,
    "first_result": 0,
    "groups": {
     "holdout": {
      "first_result": 0,
-     "visits": 28
+     "visits": 43
     },
     "variant": {
      "first_result": 0,
-     "visits": 31
+     "visits": 43
     }
    },
    "leave_from": {
-    "/": 26,
-    "/agents/": 20,
-    "/claim/hyperloglog/": 12,
-    "/claims/": 20,
-    "/prove/": 20
+    "/": 37,
+    "/agents/": 30,
+    "/claim/hyperloglog/": 18,
+    "/claims/": 30,
+    "/prove/": 30
    },
    "minutes_to_result": [],
-   "new_visits": 55,
+   "new_visits": 82,
    "not_what": {},
    "proof_finished": 0,
-   "visits": 59
+   "visits": 86
+  },
+  "2026-12-09": {
+   "backed": 0,
+   "by_device": {},
+   "by_language": {},
+   "by_region": {},
+   "came_back": 0,
+   "events": {
+    "leave": 1,
+    "view": 1
+   },
+   "first_press": 0,
+   "first_result": 0,
+   "groups": {
+    "holdout": {
+     "first_result": 0,
+     "visits": 1
+    },
+    "variant": {
+     "first_result": 0,
+     "visits": 0
+    }
+   },
+   "leave_from": {
+    "/": 1
+   },
+   "minutes_to_result": [],
+   "new_visits": 1,
+   "not_what": {},
+   "proof_finished": 0,
+   "visits": 1
   }
  }
 }
