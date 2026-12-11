@@ -861,32 +861,33 @@
    "by_region": {},
    "came_back": 0,
    "events": {
-    "leave": 9,
-    "view": 18
+    "leave": 33,
+    "view": 46
    },
    "first_press": 0,
    "first_result": 0,
    "groups": {
     "holdout": {
      "first_result": 0,
-     "visits": 6
+     "visits": 20
     },
     "variant": {
      "first_result": 0,
-     "visits": 6
+     "visits": 18
     }
    },
    "leave_from": {
-    "/": 6,
-    "/agents/": 4,
-    "/claims/": 4,
-    "/prove/": 4
+    "/": 20,
+    "/agents/": 10,
+    "/claim/hyperloglog/": 6,
+    "/claims/": 14,
+    "/prove/": 14
    },
    "minutes_to_result": [],
-   "new_visits": 11,
+   "new_visits": 34,
    "not_what": {},
    "proof_finished": 0,
-   "visits": 12
+   "visits": 38
   }
  }
 }
