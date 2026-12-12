@@ -888,6 +888,39 @@
    "not_what": {},
    "proof_finished": 0,
    "visits": 38
+  },
+  "2026-12-12": {
+   "backed": 0,
+   "by_device": {},
+   "by_language": {},
+   "by_region": {},
+   "came_back": 0,
+   "events": {
+    "leave": 7,
+    "view": 7
+   },
+   "first_press": 0,
+   "first_result": 0,
+   "groups": {
+    "holdout": {
+     "first_result": 0,
+     "visits": 0
+    },
+    "variant": {
+     "first_result": 0,
+     "visits": 2
+    }
+   },
+   "leave_from": {
+    "/": 5,
+    "/claims/": 4,
+    "/prove/": 4
+   },
+   "minutes_to_result": [],
+   "new_visits": 1,
+   "not_what": {},
+   "proof_finished": 0,
+   "visits": 2
   }
  }
 }
