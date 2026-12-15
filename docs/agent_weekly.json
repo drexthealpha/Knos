@@ -1,11 +1,11 @@
 {
  "name": "Agent PR Index",
- "read": "2026-10-07",
+ "read": "2026-12-15",
  "window": [
   "2026-07-03",
-  "2026-10-04"
+  "2026-12-13"
  ],
- "source": "each week says how it was read (`design`, `capped`, `strata`). The newest: week of 2026-09-28, read 2026-10-07, stratified-seeded-v1; read on 2026-10-07 and not whole weeks: the weeks of 2026-09-28 (`full_week` false)",
+ "source": "each week says how it was read (`design`, `capped`, `strata`). The newest: week of 2026-12-07, read 2026-12-15, stratified-seeded-v1; read on 2026-12-15 and not whole weeks: the weeks of 2026-12-07 (`full_week` false)",
  "agents_told_by": {
   "copilot": "author:app/copilot-swe-agent",
   "devin": "author:app/devin-ai-integration",
@@ -645,31 +645,148 @@
      "ranked_by": "verified_acceptance_rate",
      "seed": "2026-W40",
      "per_stratum": 30
+    },
+    {
+     "week": "2026-12-07",
+     "read": "2026-12-15",
+     "full_week": true,
+     "design": "stratified-seeded-v1",
+     "capped": false,
+     "strata": {
+      "Mon": {
+       "date": "2026-12-07",
+       "reported": 0,
+       "reachable": 0,
+       "planned": 0,
+       "drawn": 0,
+       "claimed": 0,
+       "checks_read": 0
+      },
+      "Tue": {
+       "date": "2026-12-08",
+       "reported": 2,
+       "reachable": 2,
+       "planned": 2,
+       "drawn": 2,
+       "claimed": 2,
+       "checks_read": 2
+      },
+      "Wed": {
+       "date": "2026-12-09",
+       "reported": 0,
+       "reachable": 0,
+       "planned": 0,
+       "drawn": 0,
+       "claimed": 0,
+       "checks_read": 0
+      },
+      "Thu": {
+       "date": "2026-12-10",
+       "reported": 0,
+       "reachable": 0,
+       "planned": 0,
+       "drawn": 0,
+       "claimed": 0,
+       "checks_read": 0
+      },
+      "Fri": {
+       "date": "2026-12-11",
+       "reported": 1,
+       "reachable": 1,
+       "planned": 1,
+       "drawn": 1,
+       "claimed": 1,
+       "checks_read": 1
+      },
+      "Sat": {
+       "date": "2026-12-12",
+       "reported": 1,
+       "reachable": 1,
+       "planned": 1,
+       "drawn": 1,
+       "claimed": 1,
+       "checks_read": 1
+      },
+      "Sun": {
+       "date": "2026-12-13",
+       "reported": 1,
+       "reachable": 1,
+       "planned": 1,
+       "drawn": 1,
+       "claimed": 1,
+       "checks_read": 1
+      }
+     },
+     "not_derived": {},
+     "sampled": 5,
+     "claimed_passing": 5,
+     "ci_finished": 5,
+     "checks": {
+      "passed": 5,
+      "failed": 0,
+      "other": 0,
+      "pending": 0,
+      "no_checks": 0,
+      "not_read": 0
+     },
+     "verified_acceptance_rate": {
+      "k": 5,
+      "n": 5,
+      "share": 1.0,
+      "ci95": [
+       0.5655,
+       1.0
+      ]
+     },
+     "failed_a_check": {
+      "k": 0,
+      "n": 5,
+      "share": 0.0,
+      "ci95": [
+       0.0,
+       0.4345
+      ],
+      "test_or_build": 0
+     },
+     "merged_despite_failed_check": {
+      "k": 0,
+      "n": 2,
+      "share": 0.0,
+      "ci95": [
+       0.0,
+       0.6576
+      ]
+     },
+     "verified": 0,
+     "rank": null,
+     "ranked_by": "verified_acceptance_rate",
+     "seed": "2026-W50",
+     "per_stratum": 30
     }
    ],
    "all_weeks": {
     "sampled": null,
-    "claimed_passing": 132,
-    "ci_finished": 111,
+    "claimed_passing": 137,
+    "ci_finished": 116,
     "checks": null,
     "verified_acceptance_rate": null,
     "failed_a_check": {
      "k": 31,
-     "n": 111,
-     "share": 0.2793,
+     "n": 116,
+     "share": 0.2672,
      "ci95": [
-      0.2043,
-      0.369
+      0.1951,
+      0.3543
      ],
      "test_or_build": 14
     },
     "merged_despite_failed_check": {
      "k": 22,
-     "n": 80,
-     "share": 0.275,
+     "n": 82,
+     "share": 0.2683,
      "ci95": [
-      0.1892,
-      0.3814
+      0.1844,
+      0.373
      ]
     },
     "verified": 0
@@ -1217,46 +1334,163 @@
      "ranked_by": "verified_acceptance_rate",
      "seed": "2026-W40",
      "per_stratum": 30
+    },
+    {
+     "week": "2026-12-07",
+     "read": "2026-12-15",
+     "full_week": false,
+     "design": "stratified-seeded-v1",
+     "capped": true,
+     "strata": {
+      "Mon": {
+       "date": "2026-12-07",
+       "reported": 630,
+       "reachable": 630,
+       "planned": 30,
+       "drawn": 12,
+       "claimed": 3,
+       "checks_read": 3
+      },
+      "Tue": {
+       "date": "2026-12-08",
+       "reported": 772,
+       "reachable": 772,
+       "planned": 30,
+       "drawn": 12,
+       "claimed": 6,
+       "checks_read": 6
+      },
+      "Wed": {
+       "date": "2026-12-09",
+       "reported": 523,
+       "reachable": 523,
+       "planned": 30,
+       "drawn": 11,
+       "claimed": 4,
+       "checks_read": 4
+      },
+      "Thu": {
+       "date": "2026-12-10",
+       "reported": 606,
+       "reachable": 606,
+       "planned": 30,
+       "drawn": 11,
+       "claimed": 5,
+       "checks_read": 5
+      },
+      "Fri": {
+       "date": "2026-12-11",
+       "reported": 587,
+       "reachable": 587,
+       "planned": 30,
+       "drawn": 11,
+       "claimed": 3,
+       "checks_read": 3
+      },
+      "Sat": {
+       "date": "2026-12-12",
+       "reported": 458,
+       "reachable": 458,
+       "planned": 30,
+       "drawn": 11,
+       "claimed": 1,
+       "checks_read": 1
+      },
+      "Sun": {
+       "date": "2026-12-13",
+       "reported": 444,
+       "reachable": 444,
+       "planned": 30,
+       "drawn": 11,
+       "claimed": 2,
+       "checks_read": 2
+      }
+     },
+     "not_derived": {},
+     "sampled": 39,
+     "claimed_passing": 24,
+     "ci_finished": 21,
+     "checks": {
+      "passed": 18,
+      "failed": 2,
+      "other": 1,
+      "pending": 1,
+      "no_checks": 2,
+      "not_read": 0
+     },
+     "verified_acceptance_rate": {
+      "k": 18,
+      "n": 24,
+      "share": 0.75,
+      "ci95": [
+       0.551,
+       0.88
+      ]
+     },
+     "failed_a_check": {
+      "k": 2,
+      "n": 21,
+      "share": 0.0952,
+      "ci95": [
+       0.0265,
+       0.2891
+      ],
+      "test_or_build": 0
+     },
+     "merged_despite_failed_check": {
+      "k": 2,
+      "n": 17,
+      "share": 0.1176,
+      "ci95": [
+       0.0329,
+       0.3434
+      ]
+     },
+     "verified": 0,
+     "rank": null,
+     "ranked_by": "verified_acceptance_rate",
+     "seed": "2026-W50",
+     "per_stratum": 30
     }
    ],
    "all_weeks": {
     "sampled": null,
-    "claimed_passing": 148,
-    "ci_finished": 135,
+    "claimed_passing": 172,
+    "ci_finished": 156,
     "checks": {
-     "passed": 61,
-     "failed": 68,
-     "other": 6,
-     "pending": 0,
-     "no_checks": 13,
+     "passed": 79,
+     "failed": 70,
+     "other": 7,
+     "pending": 1,
+     "no_checks": 15,
      "not_read": 0
     },
     "verified_acceptance_rate": {
-     "k": 61,
-     "n": 148,
-     "share": 0.4122,
+     "k": 79,
+     "n": 172,
+     "share": 0.4593,
      "ci95": [
-      0.3361,
-      0.4927
+      0.3865,
+      0.5339
      ]
     },
     "failed_a_check": {
-     "k": 68,
-     "n": 135,
-     "share": 0.5037,
+     "k": 70,
+     "n": 156,
+     "share": 0.4487,
      "ci95": [
-      0.4204,
-      0.5868
+      0.3728,
+      0.5271
      ],
      "test_or_build": 63
     },
     "merged_despite_failed_check": {
-     "k": 56,
-     "n": 107,
-     "share": 0.5234,
+     "k": 58,
+     "n": 124,
+     "share": 0.4677,
      "ci95": [
-      0.4296,
-      0.6155
+      0.3822,
+      0.5552
      ]
     },
     "verified": 0
@@ -1804,46 +2038,163 @@
      "ranked_by": "verified_acceptance_rate",
      "seed": "2026-W40",
      "per_stratum": 30
+    },
+    {
+     "week": "2026-12-07",
+     "read": "2026-12-15",
+     "full_week": false,
+     "design": "stratified-seeded-v1",
+     "capped": true,
+     "strata": {
+      "Mon": {
+       "date": "2026-12-07",
+       "reported": 273,
+       "reachable": 273,
+       "planned": 30,
+       "drawn": 12,
+       "claimed": 9,
+       "checks_read": 9
+      },
+      "Tue": {
+       "date": "2026-12-08",
+       "reported": 237,
+       "reachable": 237,
+       "planned": 30,
+       "drawn": 12,
+       "claimed": 5,
+       "checks_read": 5
+      },
+      "Wed": {
+       "date": "2026-12-09",
+       "reported": 273,
+       "reachable": 273,
+       "planned": 30,
+       "drawn": 11,
+       "claimed": 7,
+       "checks_read": 7
+      },
+      "Thu": {
+       "date": "2026-12-10",
+       "reported": 239,
+       "reachable": 239,
+       "planned": 30,
+       "drawn": 11,
+       "claimed": 8,
+       "checks_read": 8
+      },
+      "Fri": {
+       "date": "2026-12-11",
+       "reported": 228,
+       "reachable": 228,
+       "planned": 30,
+       "drawn": 11,
+       "claimed": 6,
+       "checks_read": 6
+      },
+      "Sat": {
+       "date": "2026-12-12",
+       "reported": 141,
+       "reachable": 141,
+       "planned": 30,
+       "drawn": 11,
+       "claimed": 6,
+       "checks_read": 6
+      },
+      "Sun": {
+       "date": "2026-12-13",
+       "reported": 197,
+       "reachable": 197,
+       "planned": 30,
+       "drawn": 11,
+       "claimed": 5,
+       "checks_read": 5
+      }
+     },
+     "not_derived": {},
+     "sampled": 77,
+     "claimed_passing": 46,
+     "ci_finished": 44,
+     "checks": {
+      "passed": 36,
+      "failed": 6,
+      "other": 2,
+      "pending": 0,
+      "no_checks": 2,
+      "not_read": 0
+     },
+     "verified_acceptance_rate": {
+      "k": 36,
+      "n": 46,
+      "share": 0.7826,
+      "ci95": [
+       0.6443,
+       0.8774
+      ]
+     },
+     "failed_a_check": {
+      "k": 6,
+      "n": 44,
+      "share": 0.1364,
+      "ci95": [
+       0.064,
+       0.2671
+      ],
+      "test_or_build": 2
+     },
+     "merged_despite_failed_check": {
+      "k": 4,
+      "n": 37,
+      "share": 0.1081,
+      "ci95": [
+       0.0429,
+       0.2471
+      ]
+     },
+     "verified": 0,
+     "rank": 1,
+     "ranked_by": "verified_acceptance_rate",
+     "seed": "2026-W50",
+     "per_stratum": 30
     }
    ],
    "all_weeks": {
     "sampled": null,
-    "claimed_passing": 195,
-    "ci_finished": 189,
+    "claimed_passing": 241,
+    "ci_finished": 233,
     "checks": {
-     "passed": 171,
-     "failed": 14,
-     "other": 4,
+     "passed": 207,
+     "failed": 20,
+     "other": 6,
      "pending": 0,
-     "no_checks": 6,
+     "no_checks": 8,
      "not_read": 0
     },
     "verified_acceptance_rate": {
-     "k": 171,
-     "n": 195,
-     "share": 0.8769,
+     "k": 207,
+     "n": 241,
+     "share": 0.8589,
      "ci95": [
-      0.8234,
-      0.9159
+      0.8093,
+      0.8973
      ]
     },
     "failed_a_check": {
-     "k": 14,
-     "n": 189,
-     "share": 0.0741,
+     "k": 20,
+     "n": 233,
+     "share": 0.0858,
      "ci95": [
-      0.0446,
-      0.1205
+      0.0563,
+      0.1289
      ],
-     "test_or_build": 5
+     "test_or_build": 7
     },
     "merged_despite_failed_check": {
-     "k": 10,
-     "n": 165,
-     "share": 0.0606,
+     "k": 14,
+     "n": 202,
+     "share": 0.0693,
      "ci95": [
-      0.0332,
-      0.108
+      0.0417,
+      0.113
      ]
     },
     "verified": 0
@@ -2380,46 +2731,163 @@
      "ranked_by": "verified_acceptance_rate",
      "seed": "2026-W40",
      "per_stratum": 30
+    },
+    {
+     "week": "2026-12-07",
+     "read": "2026-12-15",
+     "full_week": false,
+     "design": "stratified-seeded-v1",
+     "capped": true,
+     "strata": {
+      "Mon": {
+       "date": "2026-12-07",
+       "reported": 263503,
+       "reachable": 2000,
+       "planned": 30,
+       "drawn": 12,
+       "claimed": 2,
+       "checks_read": 2
+      },
+      "Tue": {
+       "date": "2026-12-08",
+       "reported": 267801,
+       "reachable": 2000,
+       "planned": 30,
+       "drawn": 11,
+       "claimed": 0,
+       "checks_read": 0
+      },
+      "Wed": {
+       "date": "2026-12-09",
+       "reported": 275309,
+       "reachable": 2000,
+       "planned": 30,
+       "drawn": 11,
+       "claimed": 1,
+       "checks_read": 1
+      },
+      "Thu": {
+       "date": "2026-12-10",
+       "reported": 278611,
+       "reachable": 2000,
+       "planned": 30,
+       "drawn": 11,
+       "claimed": 2,
+       "checks_read": 2
+      },
+      "Fri": {
+       "date": "2026-12-11",
+       "reported": 259164,
+       "reachable": 2000,
+       "planned": 30,
+       "drawn": 11,
+       "claimed": 0,
+       "checks_read": 0
+      },
+      "Sat": {
+       "date": "2026-12-12",
+       "reported": 222783,
+       "reachable": 2000,
+       "planned": 30,
+       "drawn": 11,
+       "claimed": 0,
+       "checks_read": 0
+      },
+      "Sun": {
+       "date": "2026-12-13",
+       "reported": 220626,
+       "reachable": 2000,
+       "planned": 30,
+       "drawn": 11,
+       "claimed": 1,
+       "checks_read": 1
+      }
+     },
+     "not_derived": {},
+     "sampled": 31,
+     "claimed_passing": 6,
+     "ci_finished": 5,
+     "checks": {
+      "passed": 5,
+      "failed": 0,
+      "other": 0,
+      "pending": 1,
+      "no_checks": 0,
+      "not_read": 0
+     },
+     "verified_acceptance_rate": {
+      "k": 5,
+      "n": 6,
+      "share": 0.8333,
+      "ci95": [
+       0.4365,
+       0.9699
+      ]
+     },
+     "failed_a_check": {
+      "k": 0,
+      "n": 5,
+      "share": 0.0,
+      "ci95": [
+       0.0,
+       0.4345
+      ],
+      "test_or_build": 0
+     },
+     "merged_despite_failed_check": {
+      "k": 0,
+      "n": 4,
+      "share": 0.0,
+      "ci95": [
+       0.0,
+       0.4899
+      ]
+     },
+     "verified": 0,
+     "rank": null,
+     "ranked_by": "verified_acceptance_rate",
+     "seed": "2026-W50",
+     "per_stratum": 30
     }
    ],
    "all_weeks": {
     "sampled": null,
-    "claimed_passing": 41,
-    "ci_finished": 33,
+    "claimed_passing": 47,
+    "ci_finished": 38,
     "checks": {
-     "passed": 29,
+     "passed": 34,
      "failed": 4,
      "other": 0,
-     "pending": 0,
+     "pending": 1,
      "no_checks": 8,
      "not_read": 0
     },
     "verified_acceptance_rate": {
-     "k": 29,
-     "n": 41,
-     "share": 0.7073,
+     "k": 34,
+     "n": 47,
+     "share": 0.7234,
      "ci95": [
-      0.5552,
-      0.8239
+      0.5824,
+      0.8306
      ]
     },
     "failed_a_check": {
      "k": 4,
-     "n": 33,
-     "share": 0.1212,
+     "n": 38,
+     "share": 0.1053,
      "ci95": [
-      0.0482,
-      0.2733
+      0.0417,
+      0.2413
      ],
      "test_or_build": 1
     },
     "merged_despite_failed_check": {
      "k": 3,
-     "n": 31,
-     "share": 0.0968,
+     "n": 35,
+     "share": 0.0857,
      "ci95": [
-      0.0335,
-      0.249
+      0.0296,
+      0.2238
      ]
     },
     "verified": 0
@@ -3152,38 +3620,155 @@
      "ranked_by": "verified_acceptance_rate",
      "seed": "2026-W40",
      "per_stratum": 30
+    },
+    {
+     "week": "2026-12-07",
+     "read": "2026-12-15",
+     "full_week": false,
+     "design": "stratified-seeded-v1",
+     "capped": true,
+     "strata": {
+      "Mon": {
+       "date": "2026-12-07",
+       "reported": 18,
+       "reachable": 18,
+       "planned": 18,
+       "drawn": 12,
+       "claimed": 0,
+       "checks_read": 0
+      },
+      "Tue": {
+       "date": "2026-12-08",
+       "reported": 2,
+       "reachable": 2,
+       "planned": 2,
+       "drawn": 2,
+       "claimed": 0,
+       "checks_read": 0
+      },
+      "Wed": {
+       "date": "2026-12-09",
+       "reported": 8,
+       "reachable": 8,
+       "planned": 8,
+       "drawn": 8,
+       "claimed": 0,
+       "checks_read": 0
+      },
+      "Thu": {
+       "date": "2026-12-10",
+       "reported": 12,
+       "reachable": 12,
+       "planned": 12,
+       "drawn": 11,
+       "claimed": 1,
+       "checks_read": 1
+      },
+      "Fri": {
+       "date": "2026-12-11",
+       "reported": 1,
+       "reachable": 1,
+       "planned": 1,
+       "drawn": 1,
+       "claimed": 1,
+       "checks_read": 1
+      },
+      "Sat": {
+       "date": "2026-12-12",
+       "reported": 1,
+       "reachable": 1,
+       "planned": 1,
+       "drawn": 1,
+       "claimed": 0,
+       "checks_read": 0
+      },
+      "Sun": {
+       "date": "2026-12-13",
+       "reported": 0,
+       "reachable": 0,
+       "planned": 0,
+       "drawn": 0,
+       "claimed": 0,
+       "checks_read": 0
+      }
+     },
+     "not_derived": {},
+     "sampled": 13,
+     "claimed_passing": 2,
+     "ci_finished": 1,
+     "checks": {
+      "passed": 0,
+      "failed": 1,
+      "other": 0,
+      "pending": 0,
+      "no_checks": 1,
+      "not_read": 0
+     },
+     "verified_acceptance_rate": {
+      "k": 0,
+      "n": 2,
+      "share": 0.0,
+      "ci95": [
+       0.0,
+       0.6576
+      ]
+     },
+     "failed_a_check": {
+      "k": 1,
+      "n": 1,
+      "share": 1.0,
+      "ci95": [
+       0.2065,
+       1.0
+      ],
+      "test_or_build": 1
+     },
+     "merged_despite_failed_check": {
+      "k": 1,
+      "n": 1,
+      "share": 1.0,
+      "ci95": [
+       0.2065,
+       1.0
+      ]
+     },
+     "verified": 0,
+     "rank": null,
+     "ranked_by": "verified_acceptance_rate",
+     "seed": "2026-W50",
+     "per_stratum": 30
     }
    ],
    "all_weeks": {
     "sampled": null,
-    "claimed_passing": 52,
-    "ci_finished": 52,
+    "claimed_passing": 54,
+    "ci_finished": 53,
     "checks": null,
     "verified_acceptance_rate": null,
     "failed_a_check": {
-     "k": 9,
-     "n": 52,
-     "share": 0.1731,
+     "k": 10,
+     "n": 53,
+     "share": 0.1887,
      "ci95": [
-      0.0938,
-      0.2973
+      0.1059,
+      0.3136
      ],
-     "test_or_build": 8
+     "test_or_build": 9
     },
     "merged_despite_failed_check": {
-     "k": 3,
-     "n": 44,
-     "share": 0.0682,
+     "k": 4,
+     "n": 45,
+     "share": 0.0889,
      "ci95": [
-      0.0235,
-      0.1823
+      0.0351,
+      0.2073
      ]
     },
     "verified": 0
    }
   }
  },
- "latest_week": "2026-09-28",
+ "latest_week": "2026-12-07",
  "designs": {
   "stratified-seeded-v1": "35 strata: each agent on each day of the week (UTC, by the day the pull request was opened). In each stratum the search's results, newest first, are numbered from 0; the numbers a query can reach (the newest 1,000 and, on a day with more, the oldest 1,000) are put in the order of sha256(\"<ISO week>|<agent>|<date>|<number>\"), and the first `per_stratum` in that order are drawn: the same number in every stratum, fewer only where the stratum holds fewer. Strata are served in turns, one draw each, and the checks are read in the same turns, so when the budget ends every stratum holds a prefix of its own seeded order, which is a simple random sample of what could be reached. The budget is a number of requests and of minutes; a week cut by it is `capped`. The rates are shares of the sample: every day weighs the same, whatever it held (`strata` has what is needed to weigh them again)",
   "whole-week-v0": "every pull request the week's searches returned, each agent asked day by day with no cap",

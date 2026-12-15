@@ -5,8 +5,22 @@
   <id>https://raw.githubusercontent.com/drexthealpha/Knos/main/docs/index.atom</id>
   <link rel="self" href="https://raw.githubusercontent.com/drexthealpha/Knos/main/docs/index.atom"/>
   <link rel="alternate" href="https://github.com/drexthealpha/Knos/blob/main/docs/reference/INDEX.md"/>
-  <updated>2026-10-07T00:00:00Z</updated>
+  <updated>2026-12-15T00:00:00Z</updated>
   <author><name>Knos</name></author>
+  <entry>
+    <title>Agent PR Index, week of 2026-12-07</title>
+    <id>https://raw.githubusercontent.com/drexthealpha/Knos/main/docs/index.json#2026-12-07</id>
+    <link rel="alternate" href="https://github.com/drexthealpha/Knos/blob/main/docs/reference/INDEX.md"/>
+    <link rel="related" type="application/json" href="https://raw.githubusercontent.com/drexthealpha/Knos/main/docs/index.json"/>
+    <updated>2026-12-15T00:00:00Z</updated>
+    <summary type="text">claude-bot: 14 of 202 merged had a failed check (6.9%; 95% interval 4.2% to 11.3%); 241 claimed passing tests; place 1
+claude-code: 3 of 35 merged had a failed check (8.6%; 95% interval 3.0% to 22.4%); 47 claimed passing tests; place 2, overlaps the place above
+codex: 4 of 45 merged had a failed check (8.9%; 95% interval 3.5% to 20.7%); 54 claimed passing tests; place 3, overlaps the place above
+copilot: 22 of 82 merged had a failed check (26.8%; 95% interval 18.4% to 37.3%); 137 claimed passing tests; place 4, overlaps the place above
+devin: 58 of 124 merged had a failed check (46.8%; 95% interval 38.2% to 55.5%); 172 claimed passing tests; place 5
+A failed check is not always a failed test, and not always a false claim.
+Method, limits and how to dispute a row: https://github.com/drexthealpha/Knos/blob/main/docs/reference/INDEX.md</summary>
+  </entry>
   <entry>
     <title>Agent PR Index, week of 2026-09-28</title>
     <id>https://raw.githubusercontent.com/drexthealpha/Knos/main/docs/index.json#2026-09-28</id>
