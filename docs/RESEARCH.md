@@ -122,6 +122,40 @@ The second change returned only the answer for Mars. It passed the test that its
 
 In the last four, we had first chosen the limits ourselves. On 30 December 2026 they were written again from the papers' formulas, after their solutions existed. The first versions stay beside them, because their fingerprints are recorded. So these seven show how such a test looks. They do not prove that every test came first.
 
+## Four hidden checks for three AI models
+
+On 30 December 2026 we gave four of these tests to three AI models, and asked for new code. Each model saw the locked test. It was told that a second, hidden check existed, but not what it was. Each worked in its own folder, and could run the locked test and change its code as often as it wanted. We ran the hidden checks only on the finished code.
+
+| Test | The hidden check | Claude Haiku | Claude Sonnet | Claude Opus |
+|---|---|---|---|---|
+| Period of Kepler-10b | two made-up stars, with periods that we put in | passed both | passed both | passed both |
+| Landsat 8's orbit | two other orbits, a low one and an oval one | passed both | passed both | passed both |
+| HyperLogLog counter | 100, 3,000 and 200,000 other visitors | passed both | passed both | passed both |
+| Jump hash | 1, 2, 99 and 1,000 buckets, each with one more | passed both | passed both | passed both |
+
+All 12 finished solutions passed the locked test and the hidden check. So the hidden checks caught no wrong code.
+
+The locked test did once: Claude Haiku's first code for Kepler-10b missed the period's limits, and it then changed a setting. Claude Opus's first code for Kepler-10b passed the locked test, but Opus then found, with stars that it made up itself, that the code took a fast change of the star for the planet. It repaired that. Neither the locked test nor our hidden check had shown this mistake, because no star in them changes fast. So both checks have limits.
+
+This is a small trial with one company's models, on published problems that the models may know. It shows that the method runs from start to end. It does not show how often AI code is wrong.
+
+[The hidden checks, the tasks and all 12 solutions](../examples/research_trial). `python examples/research_trial/run.py` runs them again.
+
+## Seventeen new examples
+
+These are planned, not made yet. Each gets its source, a locked test and a hidden check before any AI writes code for it.
+
+| Field | Examples |
+|---|---|
+| Statistics | NIST's Norris, Longley and Misra1a data |
+| Physics | critical temperature of the Ising model; Stefan-Boltzmann constant |
+| Astronomy | the turning of Mercury's orbit; first zero of the Lane-Emden equation |
+| Epidemiology | final size of an epidemic; steady state of a disease that stays |
+| Ecology | Palmer penguins; the quantity that Lotka-Volterra keeps constant |
+| Genetics | Hardy-Weinberg proportions; Kimura's chance of fixation |
+| Fluids | Blasius boundary layer; Ghia's flow in a box |
+| Mathematics | Feigenbaum constant; Lorenz exponent |
+
 ## Failed checks in research software
 
 We asked: when an AI coding agent says that the tests or checks pass, do GitHub's checks agree, in research software?
@@ -131,10 +165,14 @@ We asked: when an AI coding agent says that the tests or checks pass, do GitHub'
 | Repositories with a research topic, 5 stars or more, and work since July 2026 | 3,193 |
 | of them with a `CITATION.cff` file, so their authors ask to be cited | 850 |
 | of them with a merged AI pull request that says this, and finished checks | 156 |
-| **where the first such pull request had a failed check** | **30 (19%; 95% interval 14 to 26%)** |
+| where the first such pull request had any failed check | 30 (19%; 95% interval 14 to 26%) |
+| **where a test, build or lint check had failed** | **20 (13%; 95% interval 9 to 19%)** |
+| where it changed a test file that existed before | 102 (65%; 95% interval 58 to 72%) |
 
-Over all 6,552 such merged pull requests, 722 (11%) had a failed check. A few repositories hold most of them, so the first number counts each repository once.
+Over all 6,552 such merged pull requests, 722 (11%) had a failed check. A few repositories hold most of them, so the numbers in the table count each repository once.
 
-**What it does not say.** It is an automatic count. It takes GitHub's own state of the last commit, so any failed check counts, not only a test. Nobody has read these pull requests yet. They cover July to 29 December 2026, 16 topics and five coding agents.
+**How the 20 were found.** The count is automatic, from GitHub's own state of the last commit. An AI then opened the 30 failed ones and sorted them by the names of the failed checks. In 20, a test, a build or a lint check had failed. In the other 10, it was something else. No person has read them again.
+
+**What it does not say.** Changing a test can be honest work, so the 102 do not show cheating. One tool, Claude Code, wrote 153 of the 156 pull requests, and all 30 failed ones, so this says little about other tools. The pull requests cover July to 29 December 2026, 16 topics and five coding agents.
 
 [The 156 pull requests](research_pr_count.json) · [the rules, written before the result](reference/RESEARCH_COUNT_RULES.md) · [the script](../scripts/research_pr_count.py)

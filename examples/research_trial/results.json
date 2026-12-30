@@ -1,0 +1,74 @@
+[
+ {
+  "model": "claude-haiku",
+  "task": "kepler",
+  "locked_test": true,
+  "hidden_check": true
+ },
+ {
+  "model": "claude-haiku",
+  "task": "landsat8",
+  "locked_test": true,
+  "hidden_check": true
+ },
+ {
+  "model": "claude-haiku",
+  "task": "hll",
+  "locked_test": true,
+  "hidden_check": true
+ },
+ {
+  "model": "claude-haiku",
+  "task": "jump",
+  "locked_test": true,
+  "hidden_check": true
+ },
+ {
+  "model": "claude-opus",
+  "task": "kepler",
+  "locked_test": true,
+  "hidden_check": true
+ },
+ {
+  "model": "claude-opus",
+  "task": "landsat8",
+  "locked_test": true,
+  "hidden_check": true
+ },
+ {
+  "model": "claude-opus",
+  "task": "hll",
+  "locked_test": true,
+  "hidden_check": true
+ },
+ {
+  "model": "claude-opus",
+  "task": "jump",
+  "locked_test": true,
+  "hidden_check": true
+ },
+ {
+  "model": "claude-sonnet",
+  "task": "kepler",
+  "locked_test": true,
+  "hidden_check": true
+ },
+ {
+  "model": "claude-sonnet",
+  "task": "landsat8",
+  "locked_test": true,
+  "hidden_check": true
+ },
+ {
+  "model": "claude-sonnet",
+  "task": "hll",
+  "locked_test": true,
+  "hidden_check": true
+ },
+ {
+  "model": "claude-sonnet",
+  "task": "jump",
+  "locked_test": true,
+  "hidden_check": true
+ }
+]
