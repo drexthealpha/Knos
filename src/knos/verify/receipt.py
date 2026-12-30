@@ -15,6 +15,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+from typing import Any
 
 from ..receipt2 import ed25519
 
@@ -65,8 +66,10 @@ class _PlainKey:
 
 
 def _keypair(create: bool = True):
+    Keypair: Any
     try:
-        from solders.keypair import Keypair
+        from solders import keypair
+        Keypair = keypair.Keypair
     except ModuleNotFoundError:
         Keypair = _PlainKey
     path = key_path()

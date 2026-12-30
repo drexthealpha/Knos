@@ -4,10 +4,15 @@ python3 scripts/research_pr_count.py FOLDER    needs gh, signed in, and curl. FO
 The rules are in docs/reference/RESEARCH_COUNT_RULES.md.
 """
 
-import sys, json, os, time, subprocess
+import datetime as dt
+import json
+import os
+import subprocess
+import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
-from urllib.parse import urlencode
 from pathlib import Path
+from urllib.parse import urlencode
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import agent_pr_ci as A
@@ -92,7 +97,6 @@ print(
     sum(o not in ("200", "404") for n, o in S),
     flush=True,
 )
-import datetime as dt
 
 
 def grab(rs, q, extra="", lo="2026-07-01", hi="2026-12-29"):
