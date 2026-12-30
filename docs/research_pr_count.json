@@ -1,0 +1,1114 @@
+{
+ "read": "2026-12-30",
+ "window": [
+  "2026-07-01",
+  "2026-12-29"
+ ],
+ "candidates": 3193,
+ "with_citation_file": 850,
+ "claims": 7737,
+ "merged_with_finished_checks": 6552,
+ "of_them_failed": 722,
+ "one_per_repository": {
+  "repositories": 156,
+  "failed": 30,
+  "interval_95": [
+   13.8,
+   26.1
+  ]
+ },
+ "pull_requests": [
+  {
+   "repo": "AADavin/ZOMBI2",
+   "number": 24,
+   "agent": "claude-code",
+   "created_at": "2026-07-06",
+   "checks": "success"
+  },
+  {
+   "repo": "acbbullock/Neural-Network-Quantum-States",
+   "number": 12,
+   "agent": "claude-code",
+   "created_at": "2026-11-12",
+   "checks": "success"
+  },
+  {
+   "repo": "adtzlr/felupe",
+   "number": 1121,
+   "agent": "claude-code",
+   "created_at": "2026-09-30",
+   "checks": "success"
+  },
+  {
+   "repo": "ajones1923/hcls-ai-factory",
+   "number": 139,
+   "agent": "claude-code",
+   "created_at": "2026-09-16",
+   "checks": "success"
+  },
+  {
+   "repo": "als-apg/osprey",
+   "number": 817,
+   "agent": "claude-code",
+   "created_at": "2026-08-31",
+   "checks": "success"
+  },
+  {
+   "repo": "AlterLab-IEU/AlterLab-Academic-Skills",
+   "number": 11,
+   "agent": "claude-code",
+   "created_at": "2026-07-02",
+   "checks": "success"
+  },
+  {
+   "repo": "AMReX-Codes/amrex",
+   "number": 5906,
+   "agent": "claude-code",
+   "created_at": "2026-09-11",
+   "checks": "success"
+  },
+  {
+   "repo": "animovement/animovement",
+   "number": 162,
+   "agent": "claude-code",
+   "created_at": "2026-08-20",
+   "checks": "success"
+  },
+  {
+   "repo": "artis-mcrt/artis",
+   "number": 479,
+   "agent": "claude-code",
+   "created_at": "2026-07-30",
+   "checks": "failure"
+  },
+  {
+   "repo": "astra-project/astra-spec",
+   "number": 110,
+   "agent": "claude-code",
+   "created_at": "2026-11-14",
+   "checks": "failure"
+  },
+  {
+   "repo": "astropy/astropy",
+   "number": 20319,
+   "agent": "claude-code",
+   "created_at": "2026-09-05",
+   "checks": "failure"
+  },
+  {
+   "repo": "barthel-lab/KaryoScope",
+   "number": 16,
+   "agent": "claude-code",
+   "created_at": "2026-07-03",
+   "checks": "success"
+  },
+  {
+   "repo": "bessagroup/f3dasm",
+   "number": 350,
+   "agent": "claude-code",
+   "created_at": "2026-07-08",
+   "checks": "success"
+  },
+  {
+   "repo": "biocommons/hgvs",
+   "number": 901,
+   "agent": "claude-code",
+   "created_at": "2026-10-07",
+   "checks": "success"
+  },
+  {
+   "repo": "biocypher/biocypher",
+   "number": 584,
+   "agent": "claude-code",
+   "created_at": "2026-08-05",
+   "checks": "success"
+  },
+  {
+   "repo": "biojava/biojava",
+   "number": 1171,
+   "agent": "claude-code",
+   "created_at": "2026-12-05",
+   "checks": "success"
+  },
+  {
+   "repo": "BMGLab/PeakATail",
+   "number": 100,
+   "agent": "claude-code",
+   "created_at": "2026-09-02",
+   "checks": "success"
+  },
+  {
+   "repo": "braindecode/braindecode",
+   "number": 1155,
+   "agent": "copilot",
+   "created_at": "2026-09-08",
+   "checks": "success"
+  },
+  {
+   "repo": "BrainDynamicsUSYD/nftsim",
+   "number": 185,
+   "agent": "claude-code",
+   "created_at": "2026-11-09",
+   "checks": "success"
+  },
+  {
+   "repo": "casadi/casadi",
+   "number": 4439,
+   "agent": "claude-code",
+   "created_at": "2026-10-14",
+   "checks": "failure"
+  },
+  {
+   "repo": "catalyst-cooperative/pudl",
+   "number": 5831,
+   "agent": "claude-code",
+   "created_at": "2026-12-08",
+   "checks": "success"
+  },
+  {
+   "repo": "celeritas-project/celeritas",
+   "number": 2647,
+   "agent": "claude-code",
+   "created_at": "2026-11-10",
+   "checks": "success"
+  },
+  {
+   "repo": "ChrisWoodgate/BraWl",
+   "number": 63,
+   "agent": "claude-code",
+   "created_at": "2026-10-29",
+   "checks": "success"
+  },
+  {
+   "repo": "Circuitscape/Circuitscape.jl",
+   "number": 504,
+   "agent": "claude-code",
+   "created_at": "2026-09-05",
+   "checks": "success"
+  },
+  {
+   "repo": "ClawBio/ClawBio",
+   "number": 350,
+   "agent": "claude-code",
+   "created_at": "2026-08-18",
+   "checks": "failure"
+  },
+  {
+   "repo": "CliMA/Oceananigans.jl",
+   "number": 6153,
+   "agent": "claude-code",
+   "created_at": "2026-10-05",
+   "checks": "failure"
+  },
+  {
+   "repo": "Colvars/colvars",
+   "number": 989,
+   "agent": "claude-code",
+   "created_at": "2026-10-29",
+   "checks": "failure"
+  },
+  {
+   "repo": "ComPlat/DELFIN",
+   "number": 51,
+   "agent": "claude-code",
+   "created_at": "2026-10-03",
+   "checks": "success"
+  },
+  {
+   "repo": "craabreu/openxps",
+   "number": 62,
+   "agent": "claude-code",
+   "created_at": "2026-10-14",
+   "checks": "success"
+  },
+  {
+   "repo": "craabreu/ufedmm",
+   "number": 40,
+   "agent": "claude-code",
+   "created_at": "2026-10-15",
+   "checks": "success"
+  },
+  {
+   "repo": "desihub/fastspecfit",
+   "number": 307,
+   "agent": "claude-code",
+   "created_at": "2026-12-13",
+   "checks": "success"
+  },
+  {
+   "repo": "docxology/MetaInformAnt",
+   "number": 201,
+   "agent": "claude-code",
+   "created_at": "2026-11-13",
+   "checks": "success"
+  },
+  {
+   "repo": "DylanCosto/bonefish",
+   "number": 15,
+   "agent": "claude-code",
+   "created_at": "2026-10-16",
+   "checks": "success"
+  },
+  {
+   "repo": "E3SM-Project/E3SM",
+   "number": 8843,
+   "agent": "claude-code",
+   "created_at": "2026-10-08",
+   "checks": "failure"
+  },
+  {
+   "repo": "earthobservations/wetterdienst",
+   "number": 1725,
+   "agent": "claude-code",
+   "created_at": "2026-07-07",
+   "checks": "failure"
+  },
+  {
+   "repo": "Eden-Kramer-Lab/spectral_connectivity",
+   "number": 79,
+   "agent": "claude-code",
+   "created_at": "2026-09-02",
+   "checks": "success"
+  },
+  {
+   "repo": "eegdash/EEGDash",
+   "number": 419,
+   "agent": "claude-code",
+   "created_at": "2026-09-11",
+   "checks": "success"
+  },
+  {
+   "repo": "egagli/easysnowdata",
+   "number": 19,
+   "agent": "claude-code",
+   "created_at": "2026-09-17",
+   "checks": "success"
+  },
+  {
+   "repo": "enkhbold470/bci-mcp",
+   "number": 8,
+   "agent": "claude-code",
+   "created_at": "2026-07-20",
+   "checks": "success"
+  },
+  {
+   "repo": "fl-sean03/OpenSDL",
+   "number": 29,
+   "agent": "claude-code",
+   "created_at": "2026-08-14",
+   "checks": "success"
+  },
+  {
+   "repo": "Flood-Lab/HydroTuring",
+   "number": 24,
+   "agent": "claude-code",
+   "created_at": "2026-09-11",
+   "checks": "success"
+  },
+  {
+   "repo": "ga4gh/vrs",
+   "number": 708,
+   "agent": "claude-code",
+   "created_at": "2026-08-27",
+   "checks": "success"
+  },
+  {
+   "repo": "GalacticDynamics/unxt",
+   "number": 682,
+   "agent": "claude-code",
+   "created_at": "2026-07-04",
+   "checks": "failure"
+  },
+  {
+   "repo": "galacticusorg/galacticus",
+   "number": 1211,
+   "agent": "claude-code",
+   "created_at": "2026-07-02",
+   "checks": "success"
+  },
+  {
+   "repo": "galaxyproject/galaxy",
+   "number": 23517,
+   "agent": "claude-code",
+   "created_at": "2026-09-11",
+   "checks": "success"
+  },
+  {
+   "repo": "GEMDAT-repos/GEMDAT",
+   "number": 409,
+   "agent": "claude-code",
+   "created_at": "2026-07-13",
+   "checks": "success"
+  },
+  {
+   "repo": "graphnet-team/graphnet",
+   "number": 911,
+   "agent": "claude-code",
+   "created_at": "2026-07-14",
+   "checks": "success"
+  },
+  {
+   "repo": "guaix-ucm/megaradrp",
+   "number": 375,
+   "agent": "claude-code",
+   "created_at": "2026-10-29",
+   "checks": "success"
+  },
+  {
+   "repo": "guaix-ucm/pyemir",
+   "number": 163,
+   "agent": "claude-code",
+   "created_at": "2026-10-29",
+   "checks": "success"
+  },
+  {
+   "repo": "gwittebolle/claude-carbon",
+   "number": 94,
+   "agent": "claude-code",
+   "created_at": "2026-11-20",
+   "checks": "success"
+  },
+  {
+   "repo": "haddocking/haddock3",
+   "number": 1648,
+   "agent": "claude-code",
+   "created_at": "2026-08-02",
+   "checks": "success"
+  },
+  {
+   "repo": "haddocking/prodigy",
+   "number": 61,
+   "agent": "claude-code",
+   "created_at": "2026-11-18",
+   "checks": "success"
+  },
+  {
+   "repo": "Hello-QM/catgo-LRG",
+   "number": 510,
+   "agent": "claude-code",
+   "created_at": "2026-07-15",
+   "checks": "success"
+  },
+  {
+   "repo": "HolobiomicsLab/asb-skill-collections",
+   "number": 59,
+   "agent": "claude-code",
+   "created_at": "2026-09-18",
+   "checks": "success"
+  },
+  {
+   "repo": "HolobiomicsLab/Magnolia-AI",
+   "number": 25,
+   "agent": "claude-code",
+   "created_at": "2026-11-16",
+   "checks": "failure"
+  },
+  {
+   "repo": "huggingface/datasets",
+   "number": 8354,
+   "agent": "claude-code",
+   "created_at": "2026-07-23",
+   "checks": "failure"
+  },
+  {
+   "repo": "ICAMS/calphy",
+   "number": 286,
+   "agent": "claude-code",
+   "created_at": "2026-10-08",
+   "checks": "success"
+  },
+  {
+   "repo": "inclusive-brains/prometheus-bci",
+   "number": 4,
+   "agent": "claude-code",
+   "created_at": "2026-12-19",
+   "checks": "success"
+  },
+  {
+   "repo": "inducer/boxtree",
+   "number": 124,
+   "agent": "claude-code",
+   "created_at": "2026-07-31",
+   "checks": "success"
+  },
+  {
+   "repo": "InsightSoftwareConsortium/ITK",
+   "number": 6541,
+   "agent": "claude-code",
+   "created_at": "2026-07-02",
+   "checks": "success"
+  },
+  {
+   "repo": "isce-framework/dolphin",
+   "number": 758,
+   "agent": "claude-code",
+   "created_at": "2026-12-08",
+   "checks": "success"
+  },
+  {
+   "repo": "JLSteenwyk/ClipKIT",
+   "number": 97,
+   "agent": "claude-code",
+   "created_at": "2026-12-02",
+   "checks": "success"
+  },
+  {
+   "repo": "jobovy/galpy",
+   "number": 1043,
+   "agent": "claude-code",
+   "created_at": "2026-07-01",
+   "checks": "success"
+  },
+  {
+   "repo": "JoshuaDuq/planumatlas",
+   "number": 1,
+   "agent": "claude-code",
+   "created_at": "2026-10-25",
+   "checks": "success"
+  },
+  {
+   "repo": "JunLin615/os-optics",
+   "number": 78,
+   "agent": "claude-code",
+   "created_at": "2026-11-24",
+   "checks": "success"
+  },
+  {
+   "repo": "KalarisLabs/research-agent-skills",
+   "number": 2058,
+   "agent": "claude-code",
+   "created_at": "2026-12-27",
+   "checks": "success"
+  },
+  {
+   "repo": "kent-tokyo/renkin",
+   "number": 108,
+   "agent": "claude-code",
+   "created_at": "2026-08-11",
+   "checks": "success"
+  },
+  {
+   "repo": "kirilklein/causal-sandbox",
+   "number": 317,
+   "agent": "claude-code",
+   "created_at": "2026-11-04",
+   "checks": "success"
+  },
+  {
+   "repo": "koszullab/instaGRAAL",
+   "number": 49,
+   "agent": "claude-code",
+   "created_at": "2026-11-25",
+   "checks": "failure"
+  },
+  {
+   "repo": "kunalb541/BinML",
+   "number": 16,
+   "agent": "claude-code",
+   "created_at": "2026-12-27",
+   "checks": "success"
+  },
+  {
+   "repo": "lammps/lammps",
+   "number": 5074,
+   "agent": "claude-code",
+   "created_at": "2026-07-03",
+   "checks": "success"
+  },
+  {
+   "repo": "Lihonggang-scnu/VeriTMM",
+   "number": 3,
+   "agent": "claude-code",
+   "created_at": "2026-08-21",
+   "checks": "success"
+  },
+  {
+   "repo": "LimitlessGreen/SignaVis",
+   "number": 110,
+   "agent": "claude-code",
+   "created_at": "2026-11-16",
+   "checks": "success"
+  },
+  {
+   "repo": "Loop3D/LoopStructural",
+   "number": 354,
+   "agent": "claude-code",
+   "created_at": "2026-10-28",
+   "checks": "success"
+  },
+  {
+   "repo": "LorenFrankLab/spyglass",
+   "number": 1635,
+   "agent": "claude-code",
+   "created_at": "2026-07-06",
+   "checks": "success"
+  },
+  {
+   "repo": "lukaswittmann/moist",
+   "number": 35,
+   "agent": "claude-code",
+   "created_at": "2026-10-29",
+   "checks": "success"
+  },
+  {
+   "repo": "maroba/findiff",
+   "number": 161,
+   "agent": "claude-code",
+   "created_at": "2026-12-18",
+   "checks": "success"
+  },
+  {
+   "repo": "Marsilea-viz/marsilea",
+   "number": 92,
+   "agent": "claude-code",
+   "created_at": "2026-07-28",
+   "checks": "success"
+  },
+  {
+   "repo": "materialsproject/matbench",
+   "number": 394,
+   "agent": "claude-bot",
+   "created_at": "2026-10-24",
+   "checks": "success"
+  },
+  {
+   "repo": "materialsproject/pymatgen",
+   "number": 4732,
+   "agent": "claude-code",
+   "created_at": "2026-10-24",
+   "checks": "failure"
+  },
+  {
+   "repo": "materialyzeai/maml",
+   "number": 722,
+   "agent": "claude-code",
+   "created_at": "2026-10-26",
+   "checks": "success"
+  },
+  {
+   "repo": "materialyzeai/matgl",
+   "number": 819,
+   "agent": "claude-code",
+   "created_at": "2026-07-01",
+   "checks": "success"
+  },
+  {
+   "repo": "mbhall88/lrge",
+   "number": 62,
+   "agent": "claude-code",
+   "created_at": "2026-09-05",
+   "checks": "success"
+  },
+  {
+   "repo": "mbhall88/rasusa",
+   "number": 240,
+   "agent": "claude-code",
+   "created_at": "2026-11-20",
+   "checks": "success"
+  },
+  {
+   "repo": "meteostat/meteostat",
+   "number": 309,
+   "agent": "claude-code",
+   "created_at": "2026-09-16",
+   "checks": "success"
+  },
+  {
+   "repo": "MFlowCode/MFC",
+   "number": 1914,
+   "agent": "claude-code",
+   "created_at": "2026-09-20",
+   "checks": "success"
+  },
+  {
+   "repo": "miguelcarcamov/wenuray",
+   "number": 41,
+   "agent": "claude-code",
+   "created_at": "2026-10-15",
+   "checks": "success"
+  },
+  {
+   "repo": "monocongo/climate_indices",
+   "number": 736,
+   "agent": "claude-code",
+   "created_at": "2026-08-08",
+   "checks": "success"
+  },
+  {
+   "repo": "mosdef-hub/foyer",
+   "number": 674,
+   "agent": "claude-code",
+   "created_at": "2026-11-11",
+   "checks": "success"
+  },
+  {
+   "repo": "mosdef-hub/mbuild",
+   "number": 1400,
+   "agent": "claude-code",
+   "created_at": "2026-12-03",
+   "checks": "success"
+  },
+  {
+   "repo": "MultiQC/MultiQC",
+   "number": 3637,
+   "agent": "claude-code",
+   "created_at": "2026-08-31",
+   "checks": "success"
+  },
+  {
+   "repo": "MWATelescope/mwa_hyperdrive",
+   "number": 90,
+   "agent": "claude-code",
+   "created_at": "2026-10-09",
+   "checks": "success"
+  },
+  {
+   "repo": "natera-open-source/vep-rs",
+   "number": 82,
+   "agent": "claude-code",
+   "created_at": "2026-11-02",
+   "checks": "success"
+  },
+  {
+   "repo": "Neiyako/ResearchDataHub",
+   "number": 19,
+   "agent": "claude-code",
+   "created_at": "2026-12-07",
+   "checks": "failure"
+  },
+  {
+   "repo": "NeuroTechX/moabb",
+   "number": 1177,
+   "agent": "claude-code",
+   "created_at": "2026-09-04",
+   "checks": "success"
+  },
+  {
+   "repo": "nextflow-io/nextflow",
+   "number": 7314,
+   "agent": "claude-code",
+   "created_at": "2026-07-08",
+   "checks": "success"
+  },
+  {
+   "repo": "nf-core/tools",
+   "number": 4624,
+   "agent": "claude-code",
+   "created_at": "2026-11-17",
+   "checks": "success"
+  },
+  {
+   "repo": "NingyuSUN/bioai-evidence-validator",
+   "number": 48,
+   "agent": "claude-code",
+   "created_at": "2026-11-18",
+   "checks": "success"
+  },
+  {
+   "repo": "OceanBioME/OceanBioME.jl",
+   "number": 462,
+   "agent": "claude-code",
+   "created_at": "2026-10-28",
+   "checks": "success"
+  },
+  {
+   "repo": "open-PASO/openPASO",
+   "number": 41,
+   "agent": "claude-code",
+   "created_at": "2026-07-14",
+   "checks": "success"
+  },
+  {
+   "repo": "optiland/optiland",
+   "number": 701,
+   "agent": "claude-code",
+   "created_at": "2026-07-30",
+   "checks": "success"
+  },
+  {
+   "repo": "pangeo-data/climpred",
+   "number": 930,
+   "agent": "claude-code",
+   "created_at": "2026-09-21",
+   "checks": "success"
+  },
+  {
+   "repo": "pasteurlabs/tesseract-core",
+   "number": 799,
+   "agent": "claude-code",
+   "created_at": "2026-09-28",
+   "checks": "failure"
+  },
+  {
+   "repo": "Permea-lab/permea-core",
+   "number": 83,
+   "agent": "claude-code",
+   "created_at": "2026-07-25",
+   "checks": "success"
+  },
+  {
+   "repo": "pinellolab/chorus",
+   "number": 121,
+   "agent": "claude-code",
+   "created_at": "2026-08-01",
+   "checks": "success"
+  },
+  {
+   "repo": "pism/pism",
+   "number": 583,
+   "agent": "claude-code",
+   "created_at": "2026-10-04",
+   "checks": "success"
+  },
+  {
+   "repo": "plotly/dash",
+   "number": 4027,
+   "agent": "claude-code",
+   "created_at": "2026-09-30",
+   "checks": "failure"
+  },
+  {
+   "repo": "ppp-one/astra",
+   "number": 163,
+   "agent": "claude-code",
+   "created_at": "2026-10-28",
+   "checks": "success"
+  },
+  {
+   "repo": "predictive-clinical-neuroscience/PCNtoolkit",
+   "number": 563,
+   "agent": "claude-code",
+   "created_at": "2026-10-02",
+   "checks": "success"
+  },
+  {
+   "repo": "pyiron/executorlib",
+   "number": 1085,
+   "agent": "claude-code",
+   "created_at": "2026-10-21",
+   "checks": "success"
+  },
+  {
+   "repo": "quokka-astro/quokka",
+   "number": 2159,
+   "agent": "claude-code",
+   "created_at": "2026-08-11",
+   "checks": "success"
+  },
+  {
+   "repo": "RA-CONSULTING/Aureon-OS",
+   "number": 186,
+   "agent": "claude-code",
+   "created_at": "2026-07-25",
+   "checks": "failure"
+  },
+  {
+   "repo": "rcgiri-physics/physverify",
+   "number": 45,
+   "agent": "claude-code",
+   "created_at": "2026-11-08",
+   "checks": "success"
+  },
+  {
+   "repo": "Rekin226/aquascope",
+   "number": 190,
+   "agent": "claude-code",
+   "created_at": "2026-08-16",
+   "checks": "failure"
+  },
+  {
+   "repo": "rendeirolab/LazySlide",
+   "number": 315,
+   "agent": "claude-code",
+   "created_at": "2026-12-04",
+   "checks": "success"
+  },
+  {
+   "repo": "robert-mcdermott/cytoweave",
+   "number": 10,
+   "agent": "claude-code",
+   "created_at": "2026-10-13",
+   "checks": "success"
+  },
+  {
+   "repo": "Sara-Managed-Projects/space-radar",
+   "number": 14,
+   "agent": "claude-code",
+   "created_at": "2026-09-07",
+   "checks": "success"
+  },
+  {
+   "repo": "satoshikawato/gbdraw",
+   "number": 644,
+   "agent": "claude-code",
+   "created_at": "2026-09-29",
+   "checks": "success"
+  },
+  {
+   "repo": "satoshikawato/LOSAT",
+   "number": 107,
+   "agent": "claude-code",
+   "created_at": "2026-09-30",
+   "checks": "failure"
+  },
+  {
+   "repo": "SauravBhattarai19/MRRpy",
+   "number": 11,
+   "agent": "claude-code",
+   "created_at": "2026-12-07",
+   "checks": "success"
+  },
+  {
+   "repo": "scverse/gget",
+   "number": 277,
+   "agent": "claude-code",
+   "created_at": "2026-10-05",
+   "checks": "failure"
+  },
+  {
+   "repo": "scverse/mantispy",
+   "number": 58,
+   "agent": "claude-code",
+   "created_at": "2026-09-17",
+   "checks": "success"
+  },
+  {
+   "repo": "scverse/mudata",
+   "number": 216,
+   "agent": "claude-code",
+   "created_at": "2026-10-15",
+   "checks": "failure"
+  },
+  {
+   "repo": "seandavi/GEOquery",
+   "number": 215,
+   "agent": "claude-code",
+   "created_at": "2026-07-18",
+   "checks": "success"
+  },
+  {
+   "repo": "seandavi/state-cancer-profile-scraper",
+   "number": 39,
+   "agent": "claude-code",
+   "created_at": "2026-08-23",
+   "checks": "success"
+  },
+  {
+   "repo": "Shuvam-Banerji-Seal/lammps-web-gui",
+   "number": 20,
+   "agent": "claude-code",
+   "created_at": "2026-10-07",
+   "checks": "failure"
+  },
+  {
+   "repo": "singularity-energy/open-grid-emissions",
+   "number": 487,
+   "agent": "claude-code",
+   "created_at": "2026-11-20",
+   "checks": "success"
+  },
+  {
+   "repo": "SkBlaz/py3plex",
+   "number": 1396,
+   "agent": "copilot",
+   "created_at": "2026-07-04",
+   "checks": "success"
+  },
+  {
+   "repo": "snakemake/snakefmt",
+   "number": 320,
+   "agent": "claude-code",
+   "created_at": "2026-10-12",
+   "checks": "success"
+  },
+  {
+   "repo": "sncosmo/sncosmo",
+   "number": 424,
+   "agent": "claude-code",
+   "created_at": "2026-11-19",
+   "checks": "success"
+  },
+  {
+   "repo": "spack/spack",
+   "number": 53061,
+   "agent": "claude-code",
+   "created_at": "2026-09-18",
+   "checks": "failure"
+  },
+  {
+   "repo": "spglib/spgrep",
+   "number": 384,
+   "agent": "claude-code",
+   "created_at": "2026-11-29",
+   "checks": "success"
+  },
+  {
+   "repo": "starsimhub/starsim",
+   "number": 1438,
+   "agent": "claude-code",
+   "created_at": "2026-10-19",
+   "checks": "failure"
+  },
+  {
+   "repo": "stdlib-js/stdlib",
+   "number": 15109,
+   "agent": "claude-code",
+   "created_at": "2026-09-08",
+   "checks": "success"
+  },
+  {
+   "repo": "Stellarium/stellarium",
+   "number": 5206,
+   "agent": "claude-code",
+   "created_at": "2026-11-27",
+   "checks": "success"
+  },
+  {
+   "repo": "SymmetryAdvantage/WyckoffTransformer",
+   "number": 23,
+   "agent": "claude-code",
+   "created_at": "2026-09-14",
+   "checks": "success"
+  },
+  {
+   "repo": "systems-mechanobiology/DeTime",
+   "number": 10,
+   "agent": "claude-code",
+   "created_at": "2026-11-01",
+   "checks": "success"
+  },
+  {
+   "repo": "t-0hmura/mlmm_toolkit",
+   "number": 19,
+   "agent": "claude-code",
+   "created_at": "2026-10-16",
+   "checks": "success"
+  },
+  {
+   "repo": "tanghaibao/jcvi",
+   "number": 855,
+   "agent": "claude-code",
+   "created_at": "2026-07-20",
+   "checks": "success"
+  },
+  {
+   "repo": "thetahealth/mirobody",
+   "number": 34,
+   "agent": "claude-code",
+   "created_at": "2026-08-18",
+   "checks": "success"
+  },
+  {
+   "repo": "TimoLassmann/kalign",
+   "number": 71,
+   "agent": "claude-code",
+   "created_at": "2026-12-17",
+   "checks": "success"
+  },
+  {
+   "repo": "TobiBu/jaccpot",
+   "number": 31,
+   "agent": "claude-code",
+   "created_at": "2026-07-12",
+   "checks": "failure"
+  },
+  {
+   "repo": "TobiBu/yggdrax",
+   "number": 30,
+   "agent": "claude-code",
+   "created_at": "2026-07-12",
+   "checks": "success"
+  },
+  {
+   "repo": "tracel-ai/burn",
+   "number": 5661,
+   "agent": "claude-code",
+   "created_at": "2026-09-13",
+   "checks": "failure"
+  },
+  {
+   "repo": "traitecoevo/austraits.build",
+   "number": 909,
+   "agent": "claude-code",
+   "created_at": "2026-11-24",
+   "checks": "success"
+  },
+  {
+   "repo": "Traitome/oxo-flow",
+   "number": 94,
+   "agent": "claude-code",
+   "created_at": "2026-08-18",
+   "checks": "success"
+  },
+  {
+   "repo": "tsenoner/protspace",
+   "number": 332,
+   "agent": "claude-code",
+   "created_at": "2026-07-15",
+   "checks": "success"
+  },
+  {
+   "repo": "UofUEpiBio/epiworldR",
+   "number": 199,
+   "agent": "claude-code",
+   "created_at": "2026-09-30",
+   "checks": "failure"
+  },
+  {
+   "repo": "UofUEpiBio/measles",
+   "number": 60,
+   "agent": "claude-code",
+   "created_at": "2026-10-09",
+   "checks": "failure"
+  },
+  {
+   "repo": "USACE-RMC/Numerics",
+   "number": 151,
+   "agent": "claude-code",
+   "created_at": "2026-11-11",
+   "checks": "success"
+  },
+  {
+   "repo": "UXARRAY/uxarray",
+   "number": 1816,
+   "agent": "claude-code",
+   "created_at": "2026-10-08",
+   "checks": "success"
+  },
+  {
+   "repo": "WBGeo/codebase",
+   "number": 27,
+   "agent": "claude-code",
+   "created_at": "2026-12-02",
+   "checks": "success"
+  },
+  {
+   "repo": "wmayner/pyphi",
+   "number": 167,
+   "agent": "claude-code",
+   "created_at": "2026-12-24",
+   "checks": "failure"
+  },
+  {
+   "repo": "wwood/singlem",
+   "number": 314,
+   "agent": "claude-code",
+   "created_at": "2026-08-05",
+   "checks": "success"
+  },
+  {
+   "repo": "xi-zhao/OpenQuantum",
+   "number": 66,
+   "agent": "claude-code",
+   "created_at": "2026-10-26",
+   "checks": "success"
+  },
+  {
+   "repo": "Zwony/ecotrace",
+   "number": 229,
+   "agent": "claude-code",
+   "created_at": "2026-10-30",
+   "checks": "success"
+  }
+ ]
+}

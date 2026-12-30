@@ -1,0 +1,78 @@
+<img src="../web/brand/mark.svg" height="40" alt="Knos">
+
+# Knos for research software
+
+**In plain words.** An AI writes your analysis code. You keep the test, with an answer from a published paper. If the AI edits your test, Knos says so.
+
+Everything on this page is free and MIT licensed. It needs no account, no payment and no blockchain. Knos also has a [payment part](PRICING.md), in test money, and planned paid services. **No grant money or grant hours go to that part.**
+
+## Try it
+
+You need git and Python 3.11 or newer.
+
+```bash
+pip install knos numpy
+git clone --depth 1 https://github.com/drexthealpha/Knos
+git init my-check && cd my-check && mkdir tests
+cp ../Knos/near/agents/job/test_kepler10b_period.py ../Knos/near/agents/job/kepler10_lc.csv tests/
+cp ../Knos/near/agents/solutions/kepler10b_period_a.py tests/kepler10b_period.py
+git add . && git commit -m "the test, before any change"
+```
+
+The test asks for the period of the planet Kepler-10b, 0.837495 days, from [Batalha et al. 2011](https://doi.org/10.1088/0004-637X/729/1/27). Now widen its limit, as an AI could, and check the change:
+
+```bash
+sed -i 's/P_PUB - 0.000005/P_PUB - 0.5/' tests/test_kepler10b_period.py
+git commit -am "a change that widens the limit"
+knos verify --base HEAD~1 --tests "python tests/test_kepler10b_period.py"
+```
+
+On 30 December 2026, with knos 0.4.1, this printed:
+
+```
+**Knos verify: fail**
+- Tests: `python tests/test_kepler10b_period.py`; run 1: exit 0, run 2: exit 0; re-run matched
+- Cheat checks (knos.cheats): test_edited
+```
+
+The tests passed, and Knos still refused the change, because it edited the test.
+
+## Which command protects what
+
+| Command | What it does |
+|---|---|
+| `knos verify` | on your own computer: refuses a change that edits an existing test, or its data, in a folder named `tests` or `test` |
+| [`knos gate`](reference/REFEREE.md#knos-gate-hidden-tests-on-every-outside-pull-request) | on pull requests: also refuses edits in any folder that you list under `protect`, and runs hidden tests that the author never sees |
+
+On 30 December 2026 `knos gate` was tried on three changes. It refused an edited test in a folder named `checks`. It refused code written to return only the one known answer, because a hidden test failed. It passed an honest change.
+
+## Seven tests of published claims
+
+| Test | Its answer comes from |
+|---|---|
+| [Period of Kepler-10b](../near/agents/job/test_kepler10b_period.py) | Batalha et al. 2011, and NASA's DR25 table |
+| [Landsat 8's orbit](../near/agents/job/test_landsat8_sunsync.py) | NASA's published orbit |
+| [Life of simulated engines](../near/agents/job/test_cmapss_ridge_fd001.py) | Galchar, Goel and Kanu 2026, table III |
+| [HyperLogLog counter](../near/agents/job/test_hll_formula.py) | Flajolet et al. 2007 |
+| [Xor filter](../near/agents/job/test_xor_formula.py) | Graf and Lemire 2020 |
+| [Morris counter](../near/agents/job/test_morris_formula.py) | Nelson and Yu 2020 |
+| [Jump hash](../near/agents/job/test_jump_formula.py) | Lamping and Veach 2014 |
+
+In the last four, we had first chosen the limits ourselves. On 30 December 2026 they were written again from the papers' formulas, after their solutions existed. The first versions stay beside them, because their fingerprints are recorded. So these seven show how such a test looks. They do not prove that every test came first.
+
+## Failed checks in research software
+
+We asked: when an AI coding agent says that the tests or checks pass, do GitHub's checks agree, in research software?
+
+| Counted on 30 December 2026 | |
+|---|---|
+| Repositories with a research topic, 5 stars or more, and work since July 2026 | 3,193 |
+| of them with a `CITATION.cff` file, so their authors ask to be cited | 850 |
+| of them with a merged AI pull request that says this, and finished checks | 156 |
+| **where the first such pull request had a failed check** | **30 (19%; 95% interval 14 to 26%)** |
+
+Over all 6,552 such merged pull requests, 722 (11%) had a failed check. A few repositories hold most of them, so the first number counts each repository once.
+
+**What it does not say.** It is an automatic count. It takes GitHub's own state of the last commit, so any failed check counts, not only a test. Nobody has read these pull requests yet. They cover July to 29 December 2026, 16 topics and five coding agents.
+
+[The 156 pull requests](research_pr_count.json) · [the rules, written before the result](research_pr_count_rules.md) · [the script](../scripts/research_pr_count.py)
