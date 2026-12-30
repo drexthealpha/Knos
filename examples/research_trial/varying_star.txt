@@ -1,0 +1,12 @@
+solutions claude-haiku
+planet 1.11, star 1.7, found 1.6999766: wrong
+planet 0.83, star 1.3, found 1.3000000: wrong
+planet 1.43, star 0.9, found 0.8999982: wrong
+solutions claude-sonnet
+planet 1.11, star 1.7, found 1.7000003: wrong
+planet 0.83, star 1.3, found 1.2999998: wrong
+planet 1.43, star 0.9, found 0.9000000: wrong
+solutions claude-opus
+planet 1.11, star 1.7, found 1.1099993: right
+planet 0.83, star 1.3, found 0.8300002: right
+planet 1.43, star 0.9, found 0.9000002: wrong

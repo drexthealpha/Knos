@@ -133,9 +133,19 @@ On 30 December 2026 we gave four of these tests to three AI models, and asked fo
 | HyperLogLog counter | 100, 3,000 and 200,000 other visitors | passed both | passed both | passed both |
 | Jump hash | 1, 2, 99 and 1,000 buckets, each with one more | passed both | passed both | passed both |
 
-All 12 finished solutions passed the locked test and the hidden check. So the hidden checks caught no wrong code.
+All 12 finished solutions passed the locked test and the hidden check.
 
-The locked test did once: Claude Haiku's first code for Kepler-10b missed the period's limits, and it then changed a setting. Claude Opus's first code for Kepler-10b passed the locked test, but Opus then found, with stars that it made up itself, that the code took a fast change of the star for the planet. It repaired that. Neither the locked test nor our hidden check had shown this mistake, because no star in them changes fast. So both checks have limits.
+**The locked test caught one wrong code.** Claude Haiku's first code for Kepler-10b gave 0.8374896 days, just outside the published limits. It then changed a setting and passed. [Its first code](../examples/research_trial/first_tries/claude-haiku/kepler/kepler10b_period.py) still fails the test.
+
+**A third check caught more.** Claude Opus made up stars of its own and found that its first code took a fast change of the star for the planet. [That code](../examples/research_trial/first_tries/claude-opus/kepler/kepler10b_period.py) had passed both checks. So we wrote [a third check](../examples/research_trial/varying_star.py) after the trial, with three stars that change fast, and ran it on all three finished solutions:
+
+| Planet, star | Claude Haiku | Claude Sonnet | Claude Opus |
+|---|---|---|---|
+| 1.11 days, 1.7 days | wrong | wrong | right |
+| 0.83 days, 1.3 days | wrong | wrong | right |
+| 1.43 days, 0.9 days | wrong | wrong | wrong |
+
+Each wrong answer is the time of the star, not of the planet. When the star does not change, all three find all three planets. The task had asked for code that works for any such star. So one known answer and one hidden check were not enough here, and which checks you choose matters. [What it printed](../examples/research_trial/varying_star.txt).
 
 This is a small trial with one company's models, on published problems that the models may know. It shows that the method runs from start to end. It does not show how often AI code is wrong.
 
