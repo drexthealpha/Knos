@@ -1,0 +1,1 @@
+Write `solution.py` with `bucket(key, n)`. It gives a whole number `key` (64 bits) one of `n` buckets, from 0 to n - 1, always the same one. When `n` grows by one, only as many keys as must may move. It must work for any `n` from 1 to a few thousand. Only Python's own library. The test is `tests/test_jump_formula.py`.

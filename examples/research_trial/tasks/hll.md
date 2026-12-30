@@ -1,0 +1,1 @@
+Write `solution.py` with a class `Counter`: `add(text)` notes a visitor, `count()` says about how many different visitors were noted. It must work for any number of visitors from a hundred to a few hundred thousand, and take little memory. Only numpy and Python's own library. The test is `tests/test_hll_formula.py`.
