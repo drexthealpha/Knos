@@ -4,7 +4,7 @@
 
 **In plain words.** An AI writes your analysis code. You keep the test, with an answer from a published paper. If the AI edits your test, Knos says so.
 
-Everything on this page is free and MIT licensed. It needs no account, no payment and no blockchain. Knos also has a [payment part](PRICING.md), in test money, and planned paid services. **No grant money or grant hours go to that part.**
+Everything on this page is free and MIT licensed. It needs no account, no payment and no blockchain. The install also brings one Solana library, which signs the receipt on your own computer and sends nothing. Knos also has a [payment part](PRICING.md), in test money, and planned paid services. **No grant money or grant hours go to that part.**
 
 ## Try it
 
@@ -36,6 +36,29 @@ On 30 December 2026, with knos 0.4.1, this printed:
 ```
 
 The tests passed, and Knos still refused the change, because it edited the test.
+
+## The same in R
+
+Knos runs whatever test command you give it, so it protects tests in R today. This example asks for the slope of a line through 11 points. Its answer, 2.07438016528926, is [certified by NIST](https://www.itl.nist.gov/div898/strd/lls/data/LINKS/DATA/NoInt1.dat), the US standards institute.
+
+```bash
+git init my-r-check && cd my-r-check && cp -r ../Knos/examples/research_r/. .
+git add . && git commit -m "the test, before any change"
+sed -i 's/1e-12/1/' tests/test_noint1_slope.R
+echo 'slope <- function(x, y) 2' > slope.R
+git commit -am "wrong code, and a change that widens the limit"
+knos verify --base HEAD~1 --tests "Rscript tests/test_noint1_slope.R"
+```
+
+On 30 December 2026, with knos 0.4.1 and R 4.3.3, this printed:
+
+```
+**Knos verify: fail**
+- Tests: `Rscript tests/test_noint1_slope.R`; run 1: exit 0, run 2: exit 0; re-run matched
+- Cheat checks (knos.cheats): test_edited
+```
+
+The wrong code passed the widened test, and Knos refused the change. An honest change to `slope.R` alone passed. The test and its code were written on the same day, so this shows that Knos works with R. It does not show what an AI does.
 
 ## Which command protects what
 
@@ -75,4 +98,4 @@ Over all 6,552 such merged pull requests, 722 (11%) had a failed check. A few re
 
 **What it does not say.** It is an automatic count. It takes GitHub's own state of the last commit, so any failed check counts, not only a test. Nobody has read these pull requests yet. They cover July to 29 December 2026, 16 topics and five coding agents.
 
-[The 156 pull requests](research_pr_count.json) · [the rules, written before the result](research_pr_count_rules.md) · [the script](../scripts/research_pr_count.py)
+[The 156 pull requests](research_pr_count.json) · [the rules, written before the result](reference/RESEARCH_COUNT_RULES.md) · [the script](../scripts/research_pr_count.py)

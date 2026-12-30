@@ -1,7 +1,7 @@
 """How often GitHub shows a failed check on AI pull requests that say the tests pass, in research software.
 
 python3 scripts/research_pr_count.py FOLDER    needs gh, signed in, and curl. FOLDER keeps every answer; run it again to go on.
-The rules are in docs/research_pr_count_rules.md.
+The rules are in docs/reference/RESEARCH_COUNT_RULES.md.
 """
 
 import sys, json, os, time, subprocess

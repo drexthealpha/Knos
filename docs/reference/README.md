@@ -60,6 +60,7 @@ The documents in this folder are listed below, with the seven front pages too.
 |---|---|
 | [WHY.md](WHY.md) | why a signed run and not a description |
 | [INDEX.md](INDEX.md) | the Agent PR Index: how often "tests pass" agrees with the checks, by agent and week |
+| [RESEARCH_COUNT_RULES.md](RESEARCH_COUNT_RULES.md) | the rules for counting failed checks in research software, written before the count |
 | [INDEX_METHOD.md](../INDEX_METHOD.md) | the frozen count method, version 1, and a draft version 2 that also re-checks the pull requests counted as clean |
 | [SHADOW.md](SHADOW.md) | a neutral count beside an invoice a buyer already receives |
 
