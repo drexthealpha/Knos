@@ -1,6 +1,7 @@
 """Ed25519 signature verification and base58 in pure Python (RFC 8032, section 5.1.7), so a Knos Receipt can be checked
-offline with nothing but the standard library. Signing is done with solders (knos.receipt2.core.sign); this module
-only verifies. Slow (a few milliseconds per signature) and not constant time, which a verifier does not need."""
+offline with nothing but the standard library. Slow (a few milliseconds per signature) and not constant time, which a
+verifier does not need. Payments and Gate's receipts are signed with solders (knos.receipt2.core.sign). `public_key` and
+`sign` serve `knos verify` alone, where solders is not installed: one machine signs its own receipt, and no money moves."""
 from __future__ import annotations
 
 import hashlib
@@ -98,3 +99,28 @@ def verify(public: bytes, message: bytes, signature: bytes) -> bool:
         return False
     h = int.from_bytes(hashlib.sha512(signature[:32] + public + message).digest(), "little") % _L
     return _equal(_mul(s, _G), _add(r, _mul(h, a)))
+
+
+def _secret(seed: bytes) -> tuple[int, bytes]:
+    h = hashlib.sha512(seed).digest()
+    return int.from_bytes(h[:32], "little") & (2 ** 254 - 8) | 2 ** 254, h[32:]
+
+
+def _packed(s: int) -> bytes:
+    """s times the base point, as RFC 8032 writes a point."""
+    x, y, z, _ = _mul(s, _G)
+    inv = pow(z, _P - 2, _P)
+    return (y * inv % _P | (x * inv % _P & 1) << 255).to_bytes(32, "little")
+
+
+def public_key(seed: bytes) -> bytes:
+    return _packed(_secret(seed)[0])
+
+
+def sign(seed: bytes, message: bytes) -> bytes:
+    a, prefix = _secret(seed)
+    key = _packed(a)
+    r = int.from_bytes(hashlib.sha512(prefix + message).digest(), "little") % _L
+    point = _packed(r)
+    k = int.from_bytes(hashlib.sha512(point + key + message).digest(), "little") % _L
+    return point + ((r + k * a) % _L).to_bytes(32, "little")

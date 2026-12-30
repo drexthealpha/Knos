@@ -16,6 +16,8 @@ import json
 import os
 from pathlib import Path
 
+from ..receipt2 import ed25519
+
 KIND, VERSION = "knos-verify-receipt", 1
 REQUIRED = ("kind", "v", "repo", "commit", "base", "spec_hash", "tests", "hidden", "cheat_checks", "ai_policy",
             "ai_disclosure", "runner", "verdict", "reasons", "made_at")
@@ -40,8 +42,33 @@ def key_path() -> Path:
     return paths.home() / "verify-key.json"
 
 
+class _PlainKey:
+    """The same key and the same signatures as solders' Keypair, with the standard library alone: `knos verify` needs
+    no payment library (docs/RESEARCH.md installs Knos without one)."""
+
+    def __init__(self, raw: bytes | None = None) -> None:
+        self.seed = raw[:32] if raw else os.urandom(32)
+        self.key = ed25519.public_key(self.seed)
+        if raw and raw[32:] != self.key:
+            raise ValueError("this key file is broken: its two halves do not belong together")
+
+    from_bytes = classmethod(lambda cls, raw: cls(raw))
+
+    def __bytes__(self) -> bytes:
+        return self.seed + self.key
+
+    def pubkey(self) -> str:
+        return ed25519.b58encode(self.key)
+
+    def sign_message(self, message: bytes) -> str:
+        return ed25519.b58encode(ed25519.sign(self.seed, message))
+
+
 def _keypair(create: bool = True):
-    from solders.keypair import Keypair
+    try:
+        from solders.keypair import Keypair
+    except ModuleNotFoundError:
+        Keypair = _PlainKey
     path = key_path()
     if path.is_file():
         return Keypair.from_bytes(bytes(json.loads(path.read_text(encoding="utf-8"))))
@@ -87,9 +114,7 @@ def problems(receipt) -> list[str]:
     if sig.get("digest") != digest(receipt):
         out.append("digest does not match the receipt")
     try:
-        from solders.pubkey import Pubkey
-        from solders.signature import Signature
-        ok = Signature.from_string(str(sig.get("sig"))).verify(Pubkey.from_string(str(sig.get("key"))), canonical(receipt))
+        ok = ed25519.verify(ed25519.b58decode(str(sig.get("key"))), canonical(receipt), ed25519.b58decode(str(sig.get("sig"))))
     except (ValueError, TypeError):
         ok = False
     if not ok:

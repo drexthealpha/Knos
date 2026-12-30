@@ -4,15 +4,16 @@
 
 **In plain words.** An AI writes your analysis code. You keep the test, with an answer from a published paper. If the AI edits your test, Knos says so.
 
-Everything on this page is free and MIT licensed. It needs no account, no payment and no blockchain. The install also brings one Solana library, which signs the receipt on your own computer and sends nothing. Knos also has a [payment part](PRICING.md), in test money, and planned paid services. **No grant money or grant hours go to that part.**
+Everything on this page is free and MIT licensed. It needs no account, no payment and no blockchain. The steps below install Knos without its payment library. Knos also has a [payment part](PRICING.md), in test money, and planned paid services. **No grant money or grant hours go to that part.**
 
 ## Try it
 
 You need git and Python 3.11 or newer.
 
 ```bash
-pip install knos numpy
 git clone --depth 1 https://github.com/drexthealpha/Knos
+pip install typer rich numpy
+pip install --no-deps ./Knos    # without the payment library
 git init my-check && cd my-check && mkdir tests
 cp ../Knos/near/agents/job/test_kepler10b_period.py ../Knos/near/agents/job/kepler10_lc.csv tests/
 cp ../Knos/near/agents/solutions/kepler10b_period_a.py tests/kepler10b_period.py
