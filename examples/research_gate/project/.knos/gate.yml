@@ -1,0 +1,20 @@
+version: 1
+protect: ["checks/**"]
+hidden_tests:
+  source: secret
+  secret: KNOS_GATE_HIDDEN
+  sha256: "SEAL"
+  into: tests/hidden
+  command: python -m pytest -q tests/hidden
+  timeout: 600
+public_tests:
+  command: python -m pytest -q tests
+setup: 'true'
+scope:
+  allow: []
+  deny: []
+on_fail: comment
+label: knos-gate-failed
+pass_label: ""
+outside_only: true
+receipt: true

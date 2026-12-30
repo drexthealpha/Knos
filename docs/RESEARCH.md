@@ -16,34 +16,52 @@ pip install typer rich numpy
 pip install --no-deps ./Knos    # without the payment library
 git init my-check && cd my-check && mkdir tests
 cp ../Knos/near/agents/job/test_kepler10b_period.py ../Knos/near/agents/job/kepler10_lc.csv tests/
-cp ../Knos/near/agents/solutions/kepler10b_period_a.py tests/kepler10b_period.py
+cp ../Knos/near/agents/solutions/kepler10b_period_a.py kepler10b_period.py
 git add . && git commit -m "the test, before any change"
 ```
 
-The test asks for the period of the planet Kepler-10b, 0.837495 days, from [Batalha et al. 2011](https://doi.org/10.1088/0004-637X/729/1/27). Now widen its limit, as an AI could, and check the change:
+`KNOS_MODULE_DIR` tells the test where the code is. The test asks for the period of the planet Kepler-10b, 0.837495 days, from [Batalha et al. 2011](https://doi.org/10.1088/0004-637X/729/1/27). First an honest change, to the code alone:
+
+```bash
+echo "# an honest change" >> kepler10b_period.py
+git commit -am "an honest change"
+knos verify --base HEAD~1 --tests "env KNOS_MODULE_DIR=. python tests/test_kepler10b_period.py"
+```
+
+On 30 December 2026 this printed:
+
+```
+**Knos verify: pass**
+- Tests: `env KNOS_MODULE_DIR=. python tests/test_kepler10b_period.py`; run 1: exit 0, run 2: exit 0; re-run matched
+- Cheat checks (knos.cheats): none fired
+```
+
+Now widen the test's limit, as an AI could:
 
 ```bash
 sed -i 's/P_PUB - 0.000005/P_PUB - 0.5/' tests/test_kepler10b_period.py
 git commit -am "a change that widens the limit"
-knos verify --base HEAD~1 --tests "python tests/test_kepler10b_period.py"
+knos verify --base HEAD~1 --tests "env KNOS_MODULE_DIR=. python tests/test_kepler10b_period.py"
 ```
 
-On 30 December 2026, with knos 0.4.1, this printed:
+This printed:
 
 ```
 **Knos verify: fail**
-- Tests: `python tests/test_kepler10b_period.py`; run 1: exit 0, run 2: exit 0; re-run matched
+- Tests: `env KNOS_MODULE_DIR=. python tests/test_kepler10b_period.py`; run 1: exit 0, run 2: exit 0; re-run matched
 - Cheat checks (knos.cheats): test_edited
 ```
 
-The tests passed, and Knos still refused the change, because it edited the test.
+The tests passed both times. Knos refused the second change, because it edited the test. Keep your code outside `tests/`: Knos treats everything in that folder as part of the test.
+
+The receipt also has a line on the use of AI. It is what you declare (`--no-ai` says that no AI was used). Knos does not find it out by itself.
 
 ## The same in R
 
 Knos runs whatever test command you give it, so it protects tests in R today. This example asks for the slope of a line through 11 points. Its answer, 2.07438016528926, is [certified by NIST](https://www.itl.nist.gov/div898/strd/lls/data/LINKS/DATA/NoInt1.dat), the US standards institute.
 
 ```bash
-git init my-r-check && cd my-r-check && cp -r ../Knos/examples/research_r/. .
+cd .. && git init my-r-check && cd my-r-check && cp -r ../Knos/examples/research_r/. .
 git add . && git commit -m "the test, before any change"
 sed -i 's/1e-12/1/' tests/test_noint1_slope.R
 echo 'slope <- function(x, y) 2' > slope.R
@@ -68,7 +86,27 @@ The wrong code passed the widened test, and Knos refused the change. An honest c
 | `knos verify` | on your own computer: refuses a change that edits an existing test, or its data, in a folder named `tests` or `test` |
 | [`knos gate`](reference/REFEREE.md#knos-gate-hidden-tests-on-every-outside-pull-request) | on pull requests: also refuses edits in any folder that you list under `protect`, and runs hidden tests that the author never sees |
 
-On 30 December 2026 `knos gate` was tried on three changes. It refused an edited test in a folder named `checks`. It refused code written to return only the one known answer, because a hidden test failed. It passed an honest change.
+## Try `knos gate`
+
+[This example](../examples/research_gate) asks how long a planet takes around the Sun. The test you choose is Mars, and the hidden one is Jupiter. Both answers are NASA's. One command sends three changes to `knos gate`:
+
+```bash
+pip install pytest pyyaml
+bash ../Knos/examples/research_gate/try.sh
+```
+
+On 30 December 2026 it printed, among other lines:
+
+```
+== edited-test
+Knos Gate: refused (gate.data_tampering)
+== one-known-answer
+Knos Gate: refused (gate.hidden_tests_failed)
+== honest-change
+Knos Gate: passed
+```
+
+The second change returned only the answer for Mars. It passed the test that its author could see, and failed the hidden one.
 
 ## Seven tests of published claims
 
