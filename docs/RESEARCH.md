@@ -64,6 +64,8 @@ The tests passed both times. Knos refused the second change, because it edited t
 
 If the AI also writes the new fingerprint into the lock, `knos lock --check` says that the lock was edited, because it compares the lock with its first commit. When you change a test on purpose, lock it again with `--why "the reason"`. The old fingerprint and your reason stay in the file.
 
+**Push the lock before the AI starts, to a branch the AI cannot change.** An AI can lock a changed test again and rewrite a commit that was never pushed. Then `knos lock --check` alone sees no change. Compare with the lock you pushed: `knos lock --check --base origin/main`. It names the changed lock.
+
 The receipt also has a line on the use of AI. It says "not declared", unless you say `--ai` or `--no-ai`. Knos does not find it out by itself.
 
 ## The same in R
