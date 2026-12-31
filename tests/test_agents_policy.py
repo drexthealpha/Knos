@@ -55,6 +55,7 @@ def test_conditional_needs_a_person_and_the_disclosure_line_always_discloses():
     assert "AI coding agent (Hermes Agent)" in policy.disclosure("disclose", "Hermes Agent")
     assert "A person confirmed" in policy.disclosure("conditional")
     assert policy.disclosure("allowed", ai_used=False) == "AI use: none (declared by the author)."
+    assert policy.disclosure("disclose") == "AI use: not declared (say --ai or --no-ai)."   # nothing declared: nothing claimed
 
 
 def test_a_reader_function_reads_the_policy_from_somewhere_else_than_the_disk():

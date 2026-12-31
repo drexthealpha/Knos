@@ -27,3 +27,16 @@ The first run returned nothing: this session may not read other repositories thr
   number takes one pull request for each repository, the earliest merged one with finished checks; the number over all of them stands beside it.
 
 - A search that matches more than 1,000 is split by date.
+
+## Change of 31 December 2026, after the first result
+
+The first split sorted the 30 failed ones by the names of their checks: 20 had "a test, build or lint check" that failed. That was
+weaker than the rule above asks for. So each of the 30 was opened again, by an AI:
+
+- Only the last commit of the pull request counts. A check that failed earlier and passed at the end does not.
+- For each failed job, the step that failed is recorded. 13 could be read this way. For 8, GitHub has deleted the log, so the kind
+  comes from the name of the job. The other 9 have no failed job on GitHub Actions.
+- Tests, style and set-up are counted apart. A job that stopped before any test ran is set-up, not a failed test. A job that its
+  owners let fail (software that is not released yet) is counted apart too.
+
+The result went down, from 20 to 11 failed tests. In one more, the job runs both a style check and tests, and its log is gone.

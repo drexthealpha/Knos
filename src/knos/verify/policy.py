@@ -120,12 +120,14 @@ def may_open_pr(stance: str, human_confirmed: bool = False) -> bool:
     return True
 
 
-def disclosure(stance: str, agent: str = "", ai_used: bool = True) -> str:
-    """The line for the pull request's description. Knos discloses AI use whatever the stance (unless none was used)."""
-    if not ai_used:
+def disclosure(stance: str, agent: str = "", ai_used: bool | None = None) -> str:
+    """The line for the pull request's description: what the person declared. Naming an agent declares AI use; nothing
+    declared is said as that, because Knos does not find it out by itself."""
+    if ai_used is False:
         return "AI use: none (declared by the author)."
     who = f" ({agent})" if agent else ""
-    line = f"AI use: this change was made with an AI coding agent{who} and checked with `knos verify` before it was opened."
+    line = "AI use: not declared (say --ai or --no-ai)." if ai_used is None and not agent else \
+        f"AI use: this change was made with an AI coding agent{who} and checked with `knos verify` before it was opened."
     if stance == "conditional":
         line += " A person confirmed the repository's condition for AI-made work is met."
     return line

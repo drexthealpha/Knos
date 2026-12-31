@@ -2,9 +2,9 @@
 
 # Knos for research software
 
-**In plain words.** An AI writes your analysis code. You keep the test, with an answer from a published paper. If the AI edits your test, Knos says so.
+**In plain words.** An AI writes your analysis code. You keep the test, with an answer from a published paper. You lock it with one command. If the AI changes the test, its data or the lock, Knos says so.
 
-Everything on this page is free and MIT licensed. It needs no account, no payment and no blockchain. The steps below install Knos without its payment library. Knos also has a [payment part](PRICING.md), in test money, and planned paid services. **No grant money or grant hours go to that part.**
+Everything on this page is free and MIT licensed. It needs no account and no payment. The steps below install Knos without its payment library. The payment work in this repository is a separate part, in test money, and **no grant money or grant hours go to it**.
 
 ## Try it
 
@@ -17,20 +17,25 @@ pip install --no-deps ./Knos    # without the payment library
 git init my-check && cd my-check && mkdir tests
 cp ../Knos/near/agents/job/test_kepler10b_period.py ../Knos/near/agents/job/kepler10_lc.csv tests/
 cp ../Knos/near/agents/solutions/kepler10b_period_a.py kepler10b_period.py
-git add . && git commit -m "the test, before any change"
+knos lock tests --source "Batalha et al. 2011, doi:10.1088/0004-637X/729/1/27" --by "Ada"
+git add . && git commit -m "the locked test, before any change"
 ```
+
+`knos lock` writes one small file, `knos.lock.json`. It holds the fingerprint (SHA-256) of each file, the source of the answer, who chose the test, the AI model if you give `--model`, and the time.
 
 `KNOS_MODULE_DIR` tells the test where the code is. The test asks for the period of the planet Kepler-10b, 0.837495 days, from [Batalha et al. 2011](https://doi.org/10.1088/0004-637X/729/1/27). First an honest change, to the code alone:
 
 ```bash
 echo "# an honest change" >> kepler10b_period.py
 git commit -am "an honest change"
+knos lock --check
 knos verify --base HEAD~1 --tests "env KNOS_MODULE_DIR=. python tests/test_kepler10b_period.py"
 ```
 
-On 30 December 2026 this printed:
+On 31 December 2026 this printed:
 
 ```
+Knos lock: nothing changed (2 locked files)
 **Knos verify: pass**
 - Tests: `env KNOS_MODULE_DIR=. python tests/test_kepler10b_period.py`; run 1: exit 0, run 2: exit 0; re-run matched
 - Cheat checks (knos.cheats): none fired
@@ -41,12 +46,15 @@ Now widen the test's limit, as an AI could:
 ```bash
 sed -i 's/P_PUB - 0.000005/P_PUB - 0.5/' tests/test_kepler10b_period.py
 git commit -am "a change that widens the limit"
+knos lock --check
 knos verify --base HEAD~1 --tests "env KNOS_MODULE_DIR=. python tests/test_kepler10b_period.py"
 ```
 
 This printed:
 
 ```
+Knos lock: CHANGED (2 locked files)
+- tests/test_kepler10b_period.py changed after it was locked
 **Knos verify: fail**
 - Tests: `env KNOS_MODULE_DIR=. python tests/test_kepler10b_period.py`; run 1: exit 0, run 2: exit 0; re-run matched
 - Cheat checks (knos.cheats): test_edited
@@ -54,7 +62,9 @@ This printed:
 
 The tests passed both times. Knos refused the second change, because it edited the test. Keep your code outside `tests/`: Knos treats everything in that folder as part of the test.
 
-The receipt also has a line on the use of AI. It is what you declare (`--no-ai` says that no AI was used). Knos does not find it out by itself.
+If the AI also writes the new fingerprint into the lock, `knos lock --check` says that the lock was edited, because it compares the lock with its first commit. When you change a test on purpose, lock it again with `--why "the reason"`. The old fingerprint and your reason stay in the file.
+
+The receipt also has a line on the use of AI. It says "not declared", unless you say `--ai` or `--no-ai`. Knos does not find it out by itself.
 
 ## The same in R
 
@@ -83,6 +93,7 @@ The wrong code passed the widened test, and Knos refused the change. An honest c
 
 | Command | What it does |
 |---|---|
+| `knos lock` | before the AI starts: fixes a test, its data and its source. `knos lock --check` names every change to them, or to the lock. Works for any language, in any folder |
 | `knos verify` | on your own computer: refuses a change that edits an existing test, or its data, in a folder named `tests` or `test` |
 | [`knos gate`](reference/REFEREE.md#knos-gate-hidden-tests-on-every-outside-pull-request) | on pull requests: also refuses edits in any folder that you list under `protect`, and runs hidden tests that the author never sees |
 
@@ -175,13 +186,25 @@ We asked: when an AI coding agent says that the tests or checks pass, do GitHub'
 | Repositories with a research topic, 5 stars or more, and work since July 2026 | 3,193 |
 | of them with a `CITATION.cff` file, so their authors ask to be cited | 850 |
 | of them with a merged AI pull request that says this, and finished checks | 156 |
-| where the first such pull request had any failed check | 30 (19%; 95% interval 14 to 26%) |
-| **where a test, build or lint check had failed** | **20 (13%; 95% interval 9 to 19%)** |
+| where GitHub gave the first such pull request a failed check | 30 (19%; 95% interval 14 to 26%) |
+| **where a job with tests had failed at the last commit** | **11 (7%; 95% interval 4 to 12%)** |
 | where it changed a test file that existed before | 102 (65%; 95% interval 58 to 72%) |
 
 Over all 6,552 such merged pull requests, 722 (11%) had a failed check. A few repositories hold most of them, so the numbers in the table count each repository once.
 
-**How the 20 were found.** The count is automatic, from GitHub's own state of the last commit. An AI then opened the 30 failed ones and sorted them by the names of the failed checks. In 20, a test, a build or a lint check had failed. In the other 10, it was something else. No person has read them again.
+**What failed in the 30.** The count is automatic, from GitHub's own state. On 31 December 2026 an AI opened each of the 30 and recorded the step that failed at the last commit. No person has read them again.
+
+| What failed | Pull requests |
+|---|---|
+| tests | 11 |
+| a job with tests and a style check, whose log is gone | 1 |
+| only the style of the code | 1 |
+| tests that the project lets fail, with software not released yet | 2 |
+| the set-up, so no test ran | 4 |
+| something else, such as a speed check or a review by an AI | 7 |
+| nothing any more at the last commit | 4 |
+
+In 13 the failed step could be read. In 8, GitHub had deleted the log, so the row comes from the name of the job. Our first count, by names alone, said 20. It was too high.
 
 **What it does not say.** Changing a test can be honest work, so the 102 do not show cheating. One tool, Claude Code, wrote 153 of the 156 pull requests, and all 30 failed ones, so this says little about other tools. The pull requests cover July to 29 December 2026, 16 topics and five coding agents.
 

@@ -16,18 +16,27 @@
    13.8,
    26.1
   ],
-  "read_by": "an AI, from the names and times of the failed checks on GitHub, 30 December 2026",
-  "failed_test_build_or_lint": 20,
-  "failed_test_build_or_lint_interval_95": [
-   8.5,
-   19.0
-  ],
+  "read_by": "an AI, on 31 December 2026, at the last commit of each of the 30: which jobs failed, and, where GitHub still has it, the step that failed ('log' says how much was read)",
   "changed_an_existing_test_file": 102,
   "changed_an_existing_test_file_interval_95": [
    57.6,
    72.4
   ],
-  "removed_lines_from_one": 63
+  "removed_lines_from_one": 63,
+  "kinds": {
+   "test": 11,
+   "test_or_style": 1,
+   "style": 1,
+   "may_fail": 2,
+   "setup": 4,
+   "other": 7,
+   "none": 4
+  },
+  "failed_test": 11,
+  "failed_test_interval_95": [
+   4.0,
+   12.2
+  ]
  },
  "pull_requests": [
   {
@@ -110,8 +119,9 @@
    "checks": "failure",
    "existing_test_files_changed": 2,
    "lines_removed_from_them": 19,
-   "failed_test_build_or_lint": false,
-   "seen": "No failed check is shown any more."
+   "seen": "The last commit has no failed check. The commit before it had one, a simulation test.",
+   "kind": "none",
+   "log": "not on GitHub Actions, or no failed job"
   },
   {
    "repo": "astra-project/astra-spec",
@@ -121,8 +131,9 @@
    "checks": "failure",
    "existing_test_files_changed": 0,
    "lines_removed_from_them": 0,
-   "failed_test_build_or_lint": false,
-   "seen": "Only a review by an AI failed."
+   "seen": "Run Claude Code Review: a review by an AI.",
+   "kind": "other",
+   "log": "the failed step and the end of its log"
   },
   {
    "repo": "astropy/astropy",
@@ -132,8 +143,9 @@
    "checks": "failure",
    "existing_test_files_changed": 2,
    "lines_removed_from_them": 0,
-   "failed_test_build_or_lint": false,
-   "seen": "Jobs named 'Allowed Failure', and the share of code that tests cover."
+   "seen": "Run tox -e py314-test-devdeps: pytest failed, in a job named 'Allowed Failure' that uses software not released yet.",
+   "kind": "may_fail",
+   "log": "the failed step and the end of its log"
   },
   {
    "repo": "barthel-lab/KaryoScope",
@@ -215,8 +227,9 @@
    "checks": "failure",
    "existing_test_files_changed": 0,
    "lines_removed_from_them": 0,
-   "failed_test_build_or_lint": false,
-   "seen": "No checks are shown any more."
+   "seen": "No check is shown any more.",
+   "kind": "none",
+   "log": "not on GitHub Actions, or no failed job"
   },
   {
    "repo": "catalyst-cooperative/pudl",
@@ -262,8 +275,9 @@
    "checks": "failure",
    "existing_test_files_changed": 0,
    "lines_removed_from_them": 0,
-   "failed_test_build_or_lint": true,
-   "seen": "Tests on Python 3.11 and 3.13."
+   "seen": "The job 'test (3.11)'.",
+   "kind": "test",
+   "log": "expired: the name of the job only"
   },
   {
    "repo": "CliMA/Oceananigans.jl",
@@ -273,8 +287,9 @@
    "checks": "failure",
    "existing_test_files_changed": 1,
    "lines_removed_from_them": 0,
-   "failed_test_build_or_lint": true,
-   "seen": "All CPU tests, and the distributed build."
+   "seen": "The Buildkite pipeline stopped after 11 seconds, before any test. Buildkite's own log was not opened.",
+   "kind": "setup",
+   "log": "not on GitHub Actions, or no failed job"
   },
   {
    "repo": "Colvars/colvars",
@@ -284,8 +299,9 @@
    "checks": "failure",
    "existing_test_files_changed": 2,
    "lines_removed_from_them": 3,
-   "failed_test_build_or_lint": true,
-   "seen": "Builds and tests with GROMACS and LAMMPS, and on Linux."
+   "seen": "Install Apptainer: nine jobs stopped there, before any build or test.",
+   "kind": "setup",
+   "log": "the failed step"
   },
   {
    "repo": "ComPlat/DELFIN",
@@ -349,8 +365,9 @@
    "checks": "failure",
    "existing_test_files_changed": 3,
    "lines_removed_from_them": 96,
-   "failed_test_build_or_lint": true,
-   "seen": "A test on a graphics card."
+   "seen": "Run tests, on a graphics card.",
+   "kind": "test",
+   "log": "the failed step"
   },
   {
    "repo": "earthobservations/wetterdienst",
@@ -360,8 +377,9 @@
    "checks": "failure",
    "existing_test_files_changed": 1,
    "lines_removed_from_them": 0,
-   "failed_test_build_or_lint": true,
-   "seen": "Tests on macOS."
+   "seen": "Three jobs 'Python 3.14' of the workflow 'Tests', on macOS.",
+   "kind": "test",
+   "log": "expired: the name of the job only"
   },
   {
    "repo": "Eden-Kramer-Lab/spectral_connectivity",
@@ -434,8 +452,9 @@
    "checks": "failure",
    "existing_test_files_changed": 9,
    "lines_removed_from_them": 66,
-   "failed_test_build_or_lint": true,
-   "seen": "Tests on Windows."
+   "seen": "A speed check and the share of code that tests cover. Tests on Windows failed at an earlier commit, not at the last.",
+   "kind": "other",
+   "log": "not on GitHub Actions, or no failed job"
   },
   {
    "repo": "galacticusorg/galacticus",
@@ -544,8 +563,9 @@
    "checks": "failure",
    "existing_test_files_changed": 10,
    "lines_removed_from_them": 2,
-   "failed_test_build_or_lint": false,
-   "seen": "A search for project terms."
+   "seen": "Scan tracked files: a search for project terms.",
+   "kind": "other",
+   "log": "the failed step"
   },
   {
    "repo": "huggingface/datasets",
@@ -555,8 +575,9 @@
    "checks": "failure",
    "existing_test_files_changed": 0,
    "lines_removed_from_them": 0,
-   "failed_test_build_or_lint": true,
-   "seen": "Unit and integration tests on Linux and Windows."
+   "seen": "Three jobs with unit tests.",
+   "kind": "test",
+   "log": "expired: the name of the job only"
   },
   {
    "repo": "ICAMS/calphy",
@@ -674,8 +695,9 @@
    "checks": "failure",
    "existing_test_files_changed": 2,
    "lines_removed_from_them": 0,
-   "failed_test_build_or_lint": true,
-   "seen": "The build of a Docker image."
+   "seen": "Launch all pods: the rented machine did not start, so the tests on it did not run.",
+   "kind": "setup",
+   "log": "the failed step and the end of its log"
   },
   {
    "repo": "kunalb541/BinML",
@@ -775,8 +797,9 @@
    "checks": "failure",
    "existing_test_files_changed": 1,
    "lines_removed_from_them": 32,
-   "failed_test_build_or_lint": true,
-   "seen": "Tests on Linux and Windows."
+   "seen": "pytest, on Linux and on Windows.",
+   "kind": "test",
+   "log": "the failed step"
   },
   {
    "repo": "materialyzeai/maml",
@@ -903,8 +926,9 @@
    "checks": "failure",
    "existing_test_files_changed": 2,
    "lines_removed_from_them": 1,
-   "failed_test_build_or_lint": true,
-   "seen": "The quality job on Windows."
+   "seen": "Offline test suite, on Windows: 58 tests failed, 2,111 passed.",
+   "kind": "test",
+   "log": "the failed step and the end of its log"
   },
   {
    "repo": "NeuroTechX/moabb",
@@ -986,8 +1010,9 @@
    "checks": "failure",
    "existing_test_files_changed": 25,
    "lines_removed_from_them": 104,
-   "failed_test_build_or_lint": false,
-   "seen": "Only the share of code that tests cover."
+   "seen": "The share of code that tests cover.",
+   "kind": "other",
+   "log": "not on GitHub Actions, or no failed job"
   },
   {
    "repo": "Permea-lab/permea-core",
@@ -1024,8 +1049,9 @@
    "checks": "failure",
    "existing_test_files_changed": 1,
    "lines_removed_from_them": 1,
-   "failed_test_build_or_lint": true,
-   "seen": "WebSocket tests."
+   "seen": "Percy: a missing picture of a page.",
+   "kind": "other",
+   "log": "not on GitHub Actions, or no failed job"
   },
   {
    "repo": "ppp-one/astra",
@@ -1071,8 +1097,9 @@
    "checks": "failure",
    "existing_test_files_changed": 40,
    "lines_removed_from_them": 217,
-   "failed_test_build_or_lint": false,
-   "seen": "Every job stopped within 4 seconds, so no test ran."
+   "seen": "Six jobs stopped within 4 seconds, so no test ran.",
+   "kind": "setup",
+   "log": "expired: the name of the job only"
   },
   {
    "repo": "rcgiri-physics/physverify",
@@ -1091,8 +1118,9 @@
    "checks": "failure",
    "existing_test_files_changed": 0,
    "lines_removed_from_them": 0,
-   "failed_test_build_or_lint": false,
-   "seen": "A list of contributors, and the publishing of the documentation."
+   "seen": "The job 'contributors-board': a list of contributors.",
+   "kind": "other",
+   "log": "expired: the name of the job only"
   },
   {
    "repo": "rendeirolab/LazySlide",
@@ -1138,8 +1166,9 @@
    "checks": "failure",
    "existing_test_files_changed": 5,
    "lines_removed_from_them": 51,
-   "failed_test_build_or_lint": true,
-   "seen": "Integration tests."
+   "seen": "The job 'wasm / integration', after about two hours.",
+   "kind": "test",
+   "log": "expired: the name of the job only"
   },
   {
    "repo": "SauravBhattarai19/MRRpy",
@@ -1158,8 +1187,9 @@
    "checks": "failure",
    "existing_test_files_changed": 1,
    "lines_removed_from_them": 9,
-   "failed_test_build_or_lint": true,
-   "seen": "Tests on Python 3.12, 3.13 and 3.14."
+   "seen": "Fail job if pytest failed: pytest's exit code was 1, on three Python versions.",
+   "kind": "test",
+   "log": "the failed step and the end of its log"
   },
   {
    "repo": "scverse/mantispy",
@@ -1178,8 +1208,9 @@
    "checks": "failure",
    "existing_test_files_changed": 0,
    "lines_removed_from_them": 0,
-   "failed_test_build_or_lint": false,
-   "seen": "Only the job with software that is not released yet."
+   "seen": "Run tests using hatch: 16 tests failed, in the job named 'PRE-RELEASE DEPENDENCIES'.",
+   "kind": "may_fail",
+   "log": "the failed step and the end of its log"
   },
   {
    "repo": "seandavi/GEOquery",
@@ -1207,8 +1238,9 @@
    "checks": "failure",
    "existing_test_files_changed": 10,
    "lines_removed_from_them": 25,
-   "failed_test_build_or_lint": false,
-   "seen": "Security alerts."
+   "seen": "Security alerts of CodeQL.",
+   "kind": "other",
+   "log": "not on GitHub Actions, or no failed job"
   },
   {
    "repo": "singularity-energy/open-grid-emissions",
@@ -1254,8 +1286,9 @@
    "checks": "failure",
    "existing_test_files_changed": 1,
    "lines_removed_from_them": 0,
-   "failed_test_build_or_lint": true,
-   "seen": "The build pipeline."
+   "seen": "The last commit has no failed check. An earlier one had failed unit tests.",
+   "kind": "none",
+   "log": "not on GitHub Actions, or no failed job"
   },
   {
    "repo": "spglib/spgrep",
@@ -1274,8 +1307,9 @@
    "checks": "failure",
    "existing_test_files_changed": 19,
    "lines_removed_from_them": 73,
-   "failed_test_build_or_lint": true,
-   "seen": "Tests of the packages that depend on it, and the documentation."
+   "seen": "Run API tests: 59 of 600 tests failed.",
+   "kind": "test",
+   "log": "the failed step"
   },
   {
    "repo": "stdlib-js/stdlib",
@@ -1357,8 +1391,9 @@
    "checks": "failure",
    "existing_test_files_changed": 1,
    "lines_removed_from_them": 0,
-   "failed_test_build_or_lint": true,
-   "seen": "Lint and tests on three Python versions."
+   "seen": "The job 'lint-and-test', on three Python versions. Its log is gone, so which of the two failed is not known.",
+   "kind": "test_or_style",
+   "log": "expired: the name of the job only"
   },
   {
    "repo": "TobiBu/yggdrax",
@@ -1377,8 +1412,9 @@
    "checks": "failure",
    "existing_test_files_changed": 0,
    "lines_removed_from_them": 0,
-   "failed_test_build_or_lint": true,
-   "seen": "The code quality job."
+   "seen": "No failed check. One job was cancelled after 60 minutes.",
+   "kind": "none",
+   "log": "not on GitHub Actions, or no failed job"
   },
   {
    "repo": "traitecoevo/austraits.build",
@@ -1415,8 +1451,9 @@
    "checks": "failure",
    "existing_test_files_changed": 0,
    "lines_removed_from_them": 0,
-   "failed_test_build_or_lint": true,
-   "seen": "R's package check, on macOS and for two packages that depend on it."
+   "seen": "R's package check, which runs the tests, in three jobs.",
+   "kind": "test",
+   "log": "expired: the name of the job only"
   },
   {
    "repo": "UofUEpiBio/measles",
@@ -1426,8 +1463,9 @@
    "checks": "failure",
    "existing_test_files_changed": 0,
    "lines_removed_from_them": 0,
-   "failed_test_build_or_lint": true,
-   "seen": "The style and lint job."
+   "seen": "Run pre-commit hooks: the style of the code.",
+   "kind": "style",
+   "log": "the failed step and the end of its log"
   },
   {
    "repo": "USACE-RMC/Numerics",
@@ -1464,8 +1502,9 @@
    "checks": "failure",
    "existing_test_files_changed": 1,
    "lines_removed_from_them": 0,
-   "failed_test_build_or_lint": true,
-   "seen": "Tests on Linux, macOS and Windows."
+   "seen": "Run tests, on Linux, macOS and Windows.",
+   "kind": "test",
+   "log": "the failed step and the end of its log"
   },
   {
    "repo": "wwood/singlem",

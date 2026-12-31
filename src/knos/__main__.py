@@ -26,7 +26,13 @@ def main(argv: list[str] | None = None) -> int:
         from . import near_prove
         return near_prove.main(args[1:])
     if args and args[0] in FLOW_FIRST:
-        from . import flow
+        try:
+            from . import flow
+        except ModuleNotFoundError as e:
+            if (e.name or "").split(".")[0] != "solders":
+                raise
+            sys.stdout.write(f"knos {args[0]} belongs to the payment part, which is not installed.\nTo add it:  pip install solders sibyl-memory-client\n")
+            return 1
         if flow.takes(args):
             return flow.main(args)
     from .cli import main as rest

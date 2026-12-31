@@ -20,6 +20,7 @@ def register(app, help_lines: list | None = None) -> None:
                 tests: str = typer.Option("", "--tests", help="the test command, when the repository's is not found by itself"),
                 runs: int = typer.Option(2, "--runs", min=1, max=3, help="how many times the tests run; the re-runs must agree"),
                 agent: str = typer.Option("", "--agent", help="the agent's name for the AI-use line (Claude Code, Hermes, OpenClaw, ...)"),
+                ai: bool = typer.Option(False, "--ai", help="the change was made with AI: the AI-use line says so (--agent says it too)"),
                 no_ai: bool = typer.Option(False, "--no-ai", help="the change was made without AI: the AI-use line says so"),
                 human_confirmed: bool = typer.Option(False, "--human-confirmed", help="a person confirms the repository's condition for AI-made work is met (conditional policies only; never for banned)"),
                 out_file: Path = typer.Option(None, "--out", help="write the receipt here (default: .git/knos/receipt.json)"),
@@ -42,8 +43,10 @@ def register(app, help_lines: list | None = None) -> None:
                           ("valid" if got["valid"] else "NOT valid: " + "; ".join(got["problems"])) +
                           (f" | verdict {got.get('verdict')} | {got.get('attestation')}" if got["valid"] else ""), markup=False)
             raise typer.Exit(0 if got["valid"] else 1)
+        if no_ai and (ai or agent):
+            raise cli.Stop("--no-ai says that no AI was used, so it cannot stand beside --ai or --agent.")
         try:
-            r = verify(tree, base=base, tests=tests, runs=runs, agent=agent, ai_used=not no_ai, human_confirmed=human_confirmed, timeout=timeout)
+            r = verify(tree, base=base, tests=tests, runs=runs, agent=agent, ai_used=False if no_ai else True if ai else None, human_confirmed=human_confirmed, timeout=timeout)
         except Cannot as why:
             raise cli.Stop(str(why)) from None
         target = out_file or tools._default_out(tree)

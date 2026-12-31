@@ -164,7 +164,7 @@ def _clone(tree: Path, commit: str) -> Path:
     return where
 
 
-def verify(tree: Path, *, base: str = "", tests: str = "", runs: int = 2, ai_used: bool = True, agent: str = "",
+def verify(tree: Path, *, base: str = "", tests: str = "", runs: int = 2, ai_used: bool | None = None, agent: str = "",
            human_confirmed: bool = False, timeout: int = 900, repo: str = "", sign: bool = True, record: bool = True,
            runner=None) -> dict:
     """The receipt for the committed HEAD of the checkout at `tree`. `runner(tree, command, timeout) -> run dict` is

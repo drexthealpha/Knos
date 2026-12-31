@@ -1190,6 +1190,7 @@ _MODULES = (    # (the commands it adds, how); in the order they were always reg
     (("outcome",), lambda: _mod("outcomes.cli").register(_app, _HELP)),           # knos outcome draft | validate | tiers | lock | measure | sign ... (src/knos/outcomes/)
     (("gate",), lambda: _mod("gate.cli").register(_app, _HELP)),                  # knos gate: Knos Gate, receipts, bounty quotes (src/knos/gate/cli.py)
     (("verify",), lambda: _mod("verify.cli").register(_app, _HELP)),               # knos verify: AI policy, cheat checks, tests twice, a signed receipt (src/knos/verify/)
+    (("lock",), lambda: _mod("lock").register(_app, _HELP)),                       # knos lock: a test, its data and its source, fixed before the AI starts (src/knos/lock.py)
     (("taskpack",), lambda: _mod("taskpack").register(_app, _HELP)),              # knos taskpack export | verify | grade | rows (src/knos/taskpack/)
     (("idea",), lambda: _mod("ideas.cli").register(_app, _HELP)),                 # knos idea get | search | in | who | wanted | check | commit | state (src/knos/ideas/)
     (("idt",), lambda: _mod("idt").register(_app, _HELP)),                     # knos idt check | draft: route a brief, draft the shortest Ready one (src/knos/idt.py)
@@ -1197,6 +1198,7 @@ _MODULES = (    # (the commands it adds, how); in the order they were always reg
 )
 _OWN = frozenset(name for name, _p, _s in _HELP) | {"hook", "badge", "record", "proof"}     # commands this module (or one it imports anyway) defines
 _loaded: set[int] = set()
+PAYMENT_PARTS, PAYMENT_PIP = ("solders", "sibyl_memory_client"), "solders sibyl-memory-client"
 
 
 def load(command: str | None = None) -> None:
@@ -1207,8 +1209,15 @@ def load(command: str | None = None) -> None:
     for i in mine:
         if i not in _loaded:
             _loaded.add(i)
-            _MODULES[i][1]()
-    tail = [row for name in ("meter", "audit", "budget", "observe", "reproduce", "shadow", "events", "bill", "preflight", "keep", "appeal", "vault", "archive", "approve", "decide", "net", "advance", "faucet", "controls", "recall", "task", "exit", "boundary", "selfhost", "assurance", "fees", "protect", "referee", "cheats", "outcome", "gate", "verify", "self", "game", "idea", "idt", "ready", "check-proof", "near-job") for row in _HELP if row[0] == name]   # the lines modules append: in this order always
+            try:
+                _MODULES[i][1]()
+            except ModuleNotFoundError as e:        # installed without the payment library (docs/RESEARCH.md): the rest works
+                if (e.name or "").split(".")[0] not in PAYMENT_PARTS:
+                    raise
+                _loaded.discard(i)
+                if command in _MODULES[i][0]:
+                    raise Stop(f"knos {command} belongs to the payment part, which is not installed.", f"To add it:  pip install {PAYMENT_PIP}") from None
+    tail = [row for name in ("meter", "audit", "budget", "observe", "reproduce", "shadow", "events", "bill", "preflight", "keep", "appeal", "vault", "archive", "approve", "decide", "net", "advance", "faucet", "controls", "recall", "task", "exit", "boundary", "selfhost", "assurance", "fees", "protect", "referee", "cheats", "outcome", "gate", "verify", "lock", "self", "game", "idea", "idt", "ready", "check-proof", "near-job") for row in _HELP if row[0] == name]   # the lines modules append: in this order always
     ordered = [row for row in _HELP if row not in tail] + tail
     # the one flow's headings, in its order; a command keeps its place inside its heading
     _HELP[:] = sorted(((name, heading(name), short) for name, _p, short in ordered if name not in OLD_PRODUCTS), key=lambda r: FLOW.index(r[1]))
@@ -1220,7 +1229,7 @@ FLOW = (CHECK_DEMAND, HOLD_MONEY, CHECKS_RECEIPTS, RUN_KNOS)
 _HEADINGS = {CHECK_DEMAND: ("ready", "idt", "idea"),
              HOLD_MONEY: ("fund-wallet", "balance", "bounty", "terms", "faucet", "budget", "boundary", "exit"),
              CHECKS_RECEIPTS: ("check-proof", "near-job", "check", "receipt", "receipts", "record", "statement", "export", "invoice", "badge", "due", "claim", "settle", "review", "attest",
-                             "relay", "work", "task", "proof", "judge", "accept", "verify", "preflight", "keep", "appeal", "outcome",
+                             "relay", "work", "task", "proof", "judge", "accept", "verify", "lock", "preflight", "keep", "appeal", "outcome",
                              "referee", "cheats", "command", "canary", "mcp", "agent", "gate")}
 
 
@@ -1247,8 +1256,8 @@ def main(argv: list[str] | None = None) -> int:
         from . import flow
         if flow.takes(args):        # read without typer or rich (the console script comes this way before importing them)
             return flow.main(args)
-    load(None if args[0].startswith("-") else args[0])
     try:
+        load(None if args[0].startswith("-") else args[0])
         rc = _app(args=args, standalone_mode=False, prog_name="knos")
         return int(rc) if isinstance(rc, int) else 0
     except Stop as why:
